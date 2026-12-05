@@ -64,13 +64,31 @@ No fork or provider call happens inside this lab.
 ## Fixture limits
 
 - **Small and synthetic.** There are 2 datasets, 19 cases and 42 passages, with 17 labelled relevant passages in the recall denominator. Treat the numbers as behaviour on constructed cases, not as estimates for a real catalog. One changed case moves recall by about 0.06.
-- **Shared author, and the verdict depends on it.** The same author wrote the cases, the labels and the challenger's alias glossary. With the glossary emptied, the challenger's verdict **flips to keep_baseline**: recall 14/17 (gain 0), 2 false answers, 9 correct answers against keyword's 10. Its new misses are `nf-bb-2023-l`, `nf-seatpost-2024-s` and `lc-ahc-2008-us`, and `lc-tow-2012-us` becomes a false answer. Every receipt reports this ablation under `sensitivity`, and the report prints it next to the recommendation. Treat `adopt_candidate` as conditional on a glossary that holds up on held-out cases the glossary author did not see.
+- **Shared author, and the verdict depends on it.** The same author wrote the cases, the labels and the challenger's alias glossary. With the glossary emptied, the challenger's verdict **flips to keep_baseline**: recall 14/17 (gain 0), 2 false answers, 9 correct answers against keyword's 10. Its new misses are `nf-bb-2023-l`, `nf-seatpost-2024-s` and `lc-ahc-2008-us`, and `lc-tow-2012-us` becomes a false answer. Every receipt reports this ablation under `sensitivity`, and the report prints it next to the recommendation. On blind held-out cases it did not hold up (see [Results so far](#results-so-far)).
 - **Two challenger bugs fixed after the first evaluation.** Both were in token handling: plural folding ran after alias matching, and stopwords were then checked after folding. They were fixed once, generally, and no labels or thresholds changed. Both are recorded in CHANGELOG.md.
 - **Exact baseline uses corpus order.** Its false answers on competing-passage cases reflect the order passages are listed in, by design (spec-sheet order). The keyword baseline breaks ties by passage id.
 - **One known challenger miss.** `lc-rear-brakes-2006-us`: the only rear-brake passage has expired, and the challenger answers with the eligible front-rotor passage. Every method makes this false answer. The stale hold works only when nothing else eligible clears the coverage floor.
 - **Answer composition is simple.** The answer is the top selected passage's value. Conflict is checked only against that passage's attribute. There is no multi-passage synthesis.
 - **Holds are scored by reason.** A hold counts as correct only when its reason matches the label; a hold with the wrong reason is counted under `wrong_holds`. A method that did not run on a case gets outcome `unavailable` and no credit, and that case is left out of its decision changes. Any unavailable case makes a candidate `insufficient_evidence`.
-- **No live data.** No DeepSearcher recording exists yet, so the default run reports `deepsearcher` as unavailable (`insufficient_evidence`). `fixtures/recordings/sample-replay.land-cruiser.json` is a hand-written synthetic recording used only by tests.
+- **Live data is kept outside this repo.** `fixtures/recordings/sample-replay.land-cruiser.json` is a hand-written synthetic recording used only by tests. The default run has no recording in `recordings/`, so it reports `deepsearcher` as unavailable (`insufficient_evidence`). Live DeepSearcher recordings exist and are described under [Results so far](#results-so-far).
+
+## Results so far
+
+All evidence is synthetic. These are the conclusions a product lead needs. **Keep the keyword baseline.**
+
+| Run | keyword (baseline) | challenger | deepsearcher (live, local) |
+| --- | --- | --- | --- |
+| In-sample: `fixtures/inputs/`, 19 cases | recall 14/17, 5 false answers | 17/17, 1 false: adopt, but keep without its glossary | 17/17, 0 false: adopt |
+| Blind held-out: `heldout/`, 20 cases | 18/18, 0 false | 16/18, 2 false: **keep baseline** | 17/18, 0 false, same decisions as keyword: **keep baseline** |
+
+- **Held-out cases.** `heldout/` was written on 2026-12-05 by an author who had not seen the methods, the glossary, the fixtures or any results. It was frozen at commit `5823283` before any method ran. To run it: `node bin/rdl.mjs evaluate --input heldout/land-cruiser-heldout.json --input heldout/bicycle-fitment-heldout.json --out out-heldout`.
+- **Challenger.** Two of its held-out failures come from the 0.5 coverage floor. The floor can hide a conflicting passage, and it can drop the only eligible passage.
+- **DeepSearcher.**
+  - Each run was a single local run: bge-m3 embeddings, qwen3:4b-instruct relevance check, Milvus Lite. Spend was $0.
+  - Each recording is bound to its input digest at ranking time.
+  - The recordings and logs are kept in the private review packet, not in this repo.
+  - Its in-sample lead did not carry over. On the held-out set it adds a dependency (embedding model, vector store, an LLM call per case) for no change in decisions.
+- **Limits.** Both baselines are perfect on the held-out set, so it can only show that a candidate is no better there. It can't show whether a candidate would win on harder wording. The LLM relevance check is stochastic, and each DeepSearcher result is one run.
 
 ## Reference
 

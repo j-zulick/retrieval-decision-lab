@@ -128,7 +128,7 @@ test("F2: the glossary ablation is reported and flips the challenger verdict on 
   assert.deepEqual(row.metrics.eligible_recall, { hits: 14, denominator: 17, value: 0.8235 });
   assert.equal(row.metrics.correct_answers, 9);
   const out = tmp();
-  const result = spawnSync(process.execPath, [join(root, "bin/rdl.mjs"), "evaluate", "--out", out, "--quiet"], { cwd: root, encoding: "utf8" });
+  const result = spawnSync(process.execPath, [join(root, "bin/rdl.mjs"), "evaluate", "--recording", join(out, "no-recording.json"), "--out", out, "--quiet"], { cwd: root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
   assert.match(readFileSync(join(out, "decision-report.md"), "utf8"), /flips to Keep baseline/);
 });
@@ -178,8 +178,9 @@ test("inputs with different policies are rejected", () => {
 });
 
 test("CLI evaluate writes receipt and report, validate accepts the receipt", () => {
+  // The recording set is pinned to an absent file so real recordings in recordings/ cannot change the evidence label.
   const out = tmp();
-  const result = spawnSync(process.execPath, [join(root, "bin/rdl.mjs"), "evaluate", "--out", out, "--quiet"], { cwd: root, encoding: "utf8" });
+  const result = spawnSync(process.execPath, [join(root, "bin/rdl.mjs"), "evaluate", "--recording", join(out, "no-recording.json"), "--out", out, "--quiet"], { cwd: root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
   const report = readFileSync(join(out, "decision-report.md"), "utf8");
   assert.match(report, /Evidence: SYNTHETIC/);
