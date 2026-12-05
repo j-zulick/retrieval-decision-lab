@@ -4,7 +4,7 @@
   "private": true,
   "description": "Keyless offline lab that decides whether another retrieval method earns its dependency over exact and keyword baselines.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": { "node": ">=22" },
   "bin": { "rdl": "bin/rdl.mjs" },
   "scripts": {

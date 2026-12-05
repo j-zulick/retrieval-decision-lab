@@ -97,3 +97,7 @@ Vehicle RAG (`j-zulick/vehicle-rag-chatbot`, local tree `toyots-land-cruiser-rag
 ## Status
 
 Private local candidate v0.1.0 under the December 4 private-only hold. There is no remote, push, release or deployment.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
