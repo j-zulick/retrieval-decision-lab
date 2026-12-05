@@ -2,6 +2,16 @@
 
 ## 0.1.0 — 2026-12-04 (private local candidate)
 
+### Review fixes (independent review of `4c400dd`, verdict FIX)
+
+- F1, Erratum 2: a hold is `correct_hold` only with the expected reason. A hold with another reason is `wrong_hold`, and a method that did not run gets `unavailable` with no credit. `decision_changes` skip unavailable cases. Before this, the unavailable deepsearcher was credited with 6 correct holds and listed as "improved" on 2 cases. exact, keyword and challenger numbers are unchanged.
+- F2: the receipt gains `sensitivity[]` with a glossary-free challenger run. On these fixtures it flips the verdict to keep_baseline (recall 14/17, false answers 2, correct answers 9 vs 10). The report, README and candidate receipt say so.
+- F3, Erratum 2: `evidence` counts only recordings that are loaded, bound and have at least one ok case.
+- Nits: method views are deep copies per run, and REVIEWER-START no longer calls `git bundle verify` outside a repo.
+- The decision-receipt schema changed (Erratum 2). The input and adapter-recording formats are unchanged.
+
+### Initial candidate (`4c400dd`)
+
 - Formats v1 frozen at `72deb24` (`docs/FORMATS.md`, `schemas/`).
 - Erratum 1 to the recommendation rule, made before any recording was consumed. A candidate unavailable on any case is `insufficient_evidence`, and adoption also requires no fewer correct answers than the baseline. The tests found that an always-hold or mostly-unavailable method could otherwise be adopted. Schemas, input and recording formats are unchanged.
 - Exact and keyword baselines, explainable offline BM25 challenger, recorded-adapter replay, decision receipt and markdown report.

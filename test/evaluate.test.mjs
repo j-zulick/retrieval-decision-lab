@@ -91,6 +91,64 @@ test("an always-hold method cannot be adopted by avoiding false answers", async 
   assert.equal(receipt.recommendations.find(item => item.candidate === "always-hold").verdict, "keep_baseline");
 });
 
+test("F1: always-hold and unavailable methods earn no correct holds on conflicting and stale cases", () => {
+  const recordingFor = (input, id) => ({
+    format: "retrieval-decision-lab/adapter-recording@1",
+    adapter: { id, version: "1", recorded_at: "2026-12-04", synthetic: true, provenance: "test" },
+    input: { dataset_id: input.dataset.id, sha256: digest(input) },
+    cases: input.cases.map(kase => ({ case_id: kase.id, status: "ok", ranked: [] })),
+  });
+  const dir = tmp();
+  const paths = [LC, BK].map(path => writeJson(dir, `hold-${readJson(path).dataset.id}.json`, recordingFor(readJson(path), "always-hold")));
+  const receipt = run({ recordingPaths: paths });
+  const targets = receipt.cases.filter(row => ["conflicting_evidence", "stale_evidence"].includes(row.expected.hold_reason));
+  assert.equal(targets.length, 4);
+  for (const row of targets) {
+    assert.equal(row.by_method["always-hold"].outcome, "wrong_hold", row.case_id);
+    assert.equal(row.by_method.deepsearcher.outcome, "unavailable", row.case_id);
+  }
+  const hold = receipt.methods.find(method => method.id === "always-hold").metrics;
+  assert.equal(hold.correct_holds, 2);
+  assert.equal(hold.correct_holds, hold.hold_reason_matches);
+  assert.equal(hold.wrong_holds, 4);
+  const ds = receipt.methods.find(method => method.id === "deepsearcher").metrics;
+  assert.equal(ds.correct_holds + ds.wrong_holds + ds.missed_answers + ds.correct_answers + ds.false_answers, 0);
+  assert.equal(ds.unavailable_cases, 19);
+  assert.ok(!receipt.decision_changes.some(change => change.candidate === "deepsearcher"));
+  for (const method of receipt.methods) assert.equal(method.metrics.correct_holds, method.metrics.hold_reason_matches);
+});
+
+test("F2: the glossary ablation is reported and flips the challenger verdict on these fixtures", () => {
+  const receipt = run();
+  const [row] = receipt.sensitivity;
+  assert.equal(row.candidate, "challenger");
+  assert.equal(row.variant, "no_glossary");
+  assert.equal(receipt.recommendations.find(rec => rec.candidate === "challenger").verdict, "adopt_candidate");
+  assert.equal(row.verdict, "keep_baseline");
+  assert.deepEqual(row.metrics.eligible_recall, { hits: 14, denominator: 17, value: 0.8235 });
+  assert.equal(row.metrics.correct_answers, 9);
+  const out = tmp();
+  const result = spawnSync(process.execPath, [join(root, "bin/rdl.mjs"), "evaluate", "--out", out, "--quiet"], { cwd: root, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(readFileSync(join(out, "decision-report.md"), "utf8"), /flips to Keep baseline/);
+});
+
+test("F3: a non-synthetic recording with no ok case does not change the evidence label", () => {
+  const input = readJson(LC);
+  const recording = {
+    format: "retrieval-decision-lab/adapter-recording@1",
+    adapter: { id: "deepsearcher", version: "1", recorded_at: "2026-12-04", synthetic: false, provenance: "test: no rankings produced" },
+    input: { dataset_id: input.dataset.id, sha256: digest(input) },
+    cases: input.cases.map(kase => ({ case_id: kase.id, status: "unavailable", error: "provider not run" })),
+  };
+  const dir = tmp();
+  const none = run({ recordingPaths: [writeJson(dir, "none.json", recording)] });
+  assert.equal(none.evidence, "synthetic");
+  recording.cases[0] = { case_id: input.cases[0].id, status: "ok", ranked: [{ passage_id: "lc-004" }] };
+  const some = run({ recordingPaths: [writeJson(dir, "some.json", recording)] });
+  assert.equal(some.evidence, "mixed");
+});
+
 test("a recording that replays keyword ranking cannot beat the keyword baseline", () => {
   const input = readJson(LC);
   const receipt0 = evaluate({ inputPaths: [LC] });

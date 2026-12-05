@@ -91,14 +91,16 @@ Rules:
 
 ## Case outcomes and metrics
 
-Per method per case, comparing to `labels[case].expected`:
+Per method per case, comparing to `labels[case].expected` (as amended by Erratum 2):
 
+- `unavailable` — the method did not run on the case (`adapter_unavailable`); no outcome credit, counted only in `unavailable_cases`
 - `correct_answer` — answered, expected answer, value equal
 - `false_answer` — answered, and either expected hold or value differs
-- `correct_hold` — held, expected hold (reason match is reported separately as `hold_reason_match`)
-- `missed_answer` — held, expected answer
+- `correct_hold` — held, expected hold, and `hold_reason` equals the expected `hold_reason`
+- `wrong_hold` — held, expected hold, different `hold_reason`
+- `missed_answer` — held (while available), expected answer
 
-Per method: `eligible_recall = { hits, denominator, value }` where `denominator = Σ |relevant|` over cases with ≥1 relevant passage and `hits = Σ |selected ∩ relevant|`; `value = hits/denominator` rounded to 4 places, or `null` when the denominator is 0. Also `final_wrong_scope_selections`, `pre_gate_out_of_scope`, `false_answers`, `correct_answers`, `correct_holds`, `missed_answers`, `hold_reason_matches`, `fewer_than_k_cases`, `unavailable_cases`.
+Per method: `eligible_recall = { hits, denominator, value }` where `denominator = Σ |relevant|` over cases with ≥1 relevant passage and `hits = Σ |selected ∩ relevant|`; `value = hits/denominator` rounded to 4 places, or `null` when the denominator is 0. Also `final_wrong_scope_selections`, `pre_gate_out_of_scope`, `false_answers`, `correct_answers`, `correct_holds`, `wrong_holds`, `missed_answers`, `hold_reason_matches`, `fewer_than_k_cases`, `unavailable_cases`.
 
 ## Decision receipt: `retrieval-decision-lab/decision-receipt@1`
 
@@ -107,18 +109,24 @@ Deterministic: no wall-clock time, host, path outside the repo, or random value.
 Top-level keys (all required):
 
 - `format`, `lab_version`
-- `evidence` — `"synthetic"` when every input dataset is synthetic and every available recording is `synthetic: true`; otherwise `"mixed"`.
+- `evidence` — `"synthetic"` when every input dataset is synthetic and every **contributing** recording is `synthetic: true`; otherwise `"mixed"`. A recording contributes only when it is loaded, bound to its input digest, and has at least one case with `status: "ok"` (Erratum 2).
 - `inputs[]` — `{ dataset_id, path, sha256, passages, cases }` (`path` relative to the repo root, POSIX separators)
 - `recordings[]` — `{ adapter_id, dataset_id, path, sha256, status, detail }`; `status` is `loaded` or `unavailable`; `sha256` is the canonical digest or `null` when unreadable.
 - `policy`
 - `baseline` — the method id the candidates are judged against: whichever of `exact`/`keyword` has fewer `false_answers`, then higher recall value, then more `correct_holds`, then `keyword`.
 - `methods[]` — `{ id, kind: "baseline"|"challenger"|"adapter", available_cases, metrics }`
 - `cases[]` — `{ dataset_id, case_id, covers, k, eligible_count, relevant_count, expected, by_method }` where `by_method[id] = { decision, value, hold_reason, selected[], hits, outcome, hold_reason_match, fewer_than_k, pre_gate_out_of_scope, explanation }` (`explanation` is the top selected passage's explanation or `null`).
-- `decision_changes[]` — every case where a candidate's `outcome` differs from the baseline's: `{ dataset_id, case_id, candidate, baseline_outcome, candidate_outcome, direction: "improved"|"regressed"|"changed" }`. `improved`: baseline `false_answer`/`missed_answer` → candidate `correct_*`. `regressed`: the reverse. Otherwise `changed`.
+- `decision_changes[]` — every case where a candidate's `outcome` differs from the baseline's, excluding cases where either outcome is `unavailable` (Erratum 2): `{ dataset_id, case_id, candidate, baseline_outcome, candidate_outcome, direction: "improved"|"regressed"|"changed" }`. `improved`: baseline `false_answer`/`missed_answer` → candidate `correct_*`. `regressed`: the reverse. Otherwise `changed`.
 - `recommendations[]` — per candidate: `{ candidate, baseline, verdict, reasons[] }`; `verdict` is `adopt_candidate`, `keep_baseline` or `insufficient_evidence`. `insufficient_evidence` when the candidate was unavailable for **any** case (a method cannot be judged on cases it did not run; its partial results still appear in `methods` and `cases`). Otherwise `adopt_candidate` requires all of: `final_wrong_scope_selections` 0; `false_answers` increase ≤ `max_false_answer_increase`; `correct_holds` decrease ≤ `max_correct_hold_decrease`; `correct_answers` not lower than the baseline's (holding cannot buy fewer false answers); and either `false_answers` strictly lower than baseline or recall value gain ≥ `min_recall_gain`. Otherwise `keep_baseline`.
 
   Erratum 1 (2026-12-04, before any recording was consumed): the first frozen text (revision `72deb24`) allowed a mostly-unavailable or always-holding method to be adopted. The two added conditions above close that. Schemas, input format and recording format are unchanged.
+- `sensitivity[]` (Erratum 2) — `{ candidate, variant, description, metrics, verdict, reasons }`. v0.1.0 reports one row: `challenger` / `no_glossary`, the identical challenger with an empty alias glossary, judged by the same rule against the same baseline. The report states next to the recommendation whether the verdict flips.
 - `passed` — `true` iff every method's `final_wrong_scope_selections` is 0 and all inputs validated.
 - `digest` — canonical digest of the receipt with `digest` removed.
 
 The human-readable report (`decision-report.md`) is rendered from the receipt alone.
+
+## Errata
+
+- **Erratum 1** (commit `4c400dd`): recommendation rule — see the `recommendations[]` entry above.
+- **Erratum 2** (2026-12-04, after independent review of `4c400dd`, findings F1–F3): decision-receipt format only. Outcomes gain `wrong_hold` and `unavailable`; a hold is correct only with the expected reason; metrics gain `wrong_holds`; `decision_changes` skip unavailable cases; `evidence` counts only contributing recordings; the receipt gains `sensitivity[]`. `schemas/decision-receipt.schema.json` changed accordingly. **The input format and the adapter-recording format are unchanged**, so recordings made against `72deb24` remain valid.

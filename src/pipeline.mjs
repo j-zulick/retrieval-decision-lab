@@ -4,8 +4,9 @@ import { caseView, methodView } from "./input.mjs";
 export function runCase(method, input, kase) {
   const fields = input.scope_fields;
   const byId = new Map(input.passages.map(passage => [passage.id, passage]));
-  const view = Object.freeze(input.passages.map(methodView));
-  const result = method.rank({ kase: caseView(kase), passages: view, scopeFields: fields });
+  // Fresh deep copies per run: a method that mutates its view cannot affect eligibility or other methods.
+  const view = structuredClone(input.passages.map(methodView));
+  const result = method.rank({ kase: structuredClone(caseView(kase)), passages: view, scopeFields: [...fields] });
   const base = { available: result.available, detail: result.detail };
   if (!result.available) {
     return { ...base, decision: "hold", value: null, hold_reason: "adapter_unavailable", selected: [], excluded: [], fewer_than_k: true, pre_gate_out_of_scope: 0, explanation: null };
@@ -33,7 +34,10 @@ export function runCase(method, input, kase) {
   return { ...common, decision: "answer", value: top.value, hold_reason: null, explanation };
 }
 
+// Erratum 2: a hold is correct only with the expected reason; an unavailable method earns no outcome credit.
 export function outcomeOf(result, expected) {
+  if (!result.available) return "unavailable";
   if (result.decision === "answer") return expected.decision === "answer" && result.value === expected.value ? "correct_answer" : "false_answer";
-  return expected.decision === "hold" ? "correct_hold" : "missed_answer";
+  if (expected.decision !== "hold") return "missed_answer";
+  return result.hold_reason === expected.hold_reason ? "correct_hold" : "wrong_hold";
 }

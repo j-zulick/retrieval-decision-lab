@@ -5,7 +5,7 @@ import { digest } from "./canonical.mjs";
 import { eligibleIds, exclusionReason } from "./eligibility.mjs";
 import { loadInput } from "./input.mjs";
 import { adapterMethod, bindRecording, loadRecording } from "./methods/adapter.mjs";
-import * as challenger from "./methods/challenger.mjs";
+import { makeChallenger } from "./methods/challenger.mjs";
 import * as exact from "./methods/exact.mjs";
 import * as keyword from "./methods/keyword.mjs";
 import { outcomeOf, runCase } from "./pipeline.mjs";
@@ -21,9 +21,9 @@ export function displayPath(path) {
 
 const emptyMetrics = () => ({
   cases: 0, eligible_recall: { hits: 0, denominator: 0, value: null }, final_wrong_scope_selections: 0, pre_gate_out_of_scope: 0,
-  false_answers: 0, correct_answers: 0, correct_holds: 0, missed_answers: 0, hold_reason_matches: 0, fewer_than_k_cases: 0, unavailable_cases: 0,
+  false_answers: 0, correct_answers: 0, correct_holds: 0, wrong_holds: 0, missed_answers: 0, hold_reason_matches: 0, fewer_than_k_cases: 0, unavailable_cases: 0,
 });
-const OUTCOME_KEY = { correct_answer: "correct_answers", false_answer: "false_answers", correct_hold: "correct_holds", missed_answer: "missed_answers" };
+const OUTCOME_KEY = { correct_answer: "correct_answers", false_answer: "false_answers", correct_hold: "correct_holds", wrong_hold: "wrong_holds", missed_answer: "missed_answers", unavailable: null };
 const round4 = value => Math.round(value * 10000) / 10000;
 
 function chooseBaseline(metrics) {
@@ -55,6 +55,29 @@ function recommend(candidate, baseline, metrics, policy) {
   return { candidate, baseline, verdict: rules.every(([ok]) => ok) ? "adopt_candidate" : "keep_baseline", reasons };
 }
 
+function scoreMethod(method, inputs) {
+  const m = emptyMetrics();
+  for (const { input } of inputs) {
+    for (const kase of input.cases) {
+      const label = input.labels[kase.id];
+      const relevant = new Set(label.relevant);
+      const result = runCase(method, input, kase);
+      const outcome = outcomeOf(result, label.expected);
+      m.cases += 1;
+      if (OUTCOME_KEY[outcome]) m[OUTCOME_KEY[outcome]] += 1;
+      if (relevant.size) { m.eligible_recall.hits += result.selected.filter(id => relevant.has(id)).length; m.eligible_recall.denominator += relevant.size; }
+      const byId = new Map(input.passages.map(passage => [passage.id, passage]));
+      m.final_wrong_scope_selections += result.selected.filter(id => exclusionReason(byId.get(id), kase, input.scope_fields) === "wrong_scope").length;
+      m.pre_gate_out_of_scope += result.pre_gate_out_of_scope;
+      if (outcome === "correct_hold") m.hold_reason_matches += 1;
+      if (result.available && result.fewer_than_k) m.fewer_than_k_cases += 1;
+      if (!result.available) m.unavailable_cases += 1;
+    }
+  }
+  m.eligible_recall.value = m.eligible_recall.denominator ? round4(m.eligible_recall.hits / m.eligible_recall.denominator) : null;
+  return m;
+}
+
 export function evaluate({ inputPaths, recordingPaths = [], expectAdapters = [] }) {
   const inputs = inputPaths.map(path => ({ path, input: loadInput(path) }));
   const policy = inputs[0].input.policy;
@@ -70,7 +93,7 @@ export function evaluate({ inputPaths, recordingPaths = [], expectAdapters = [] 
   const recordings = [];
   const methodsFor = new Map();
   for (const { input } of inputs) {
-    const list = [exact, keyword, challenger];
+    const list = [exact, keyword, makeChallenger()];
     for (const adapterId of adapters) {
       const candidates = loaded.filter(item => item.recording?.adapter.id === adapterId && item.recording.input.dataset_id === input.dataset.id);
       const bound = candidates.length ? bindRecording(candidates[0], input) : { status: "unavailable", detail: "recording_missing" };
@@ -102,12 +125,12 @@ export function evaluate({ inputPaths, recordingPaths = [], expectAdapters = [] 
         const wrongScope = result.selected.filter(passageId => exclusionReason(byId.get(passageId), kase, fields) === "wrong_scope").length;
         const m = metrics[method.id];
         m.cases += 1;
-        m[OUTCOME_KEY[outcome]] += 1;
+        if (OUTCOME_KEY[outcome]) m[OUTCOME_KEY[outcome]] += 1;
         if (relevant.size) { m.eligible_recall.hits += hits; m.eligible_recall.denominator += relevant.size; }
         m.final_wrong_scope_selections += wrongScope;
         m.pre_gate_out_of_scope += result.pre_gate_out_of_scope;
-        const reasonMatch = result.decision === "hold" && label.expected.decision === "hold" ? result.hold_reason === label.expected.hold_reason : null;
-        if (reasonMatch) m.hold_reason_matches += 1;
+        const reasonMatch = result.available && result.decision === "hold" && label.expected.decision === "hold" ? result.hold_reason === label.expected.hold_reason : null;
+        if (outcome === "correct_hold") m.hold_reason_matches += 1;
         if (result.available && result.fewer_than_k) m.fewer_than_k_cases += 1;
         if (!result.available) m.unavailable_cases += 1;
         byMethod[method.id] = {
@@ -135,15 +158,24 @@ export function evaluate({ inputPaths, recordingPaths = [], expectAdapters = [] 
     for (const candidate of candidates) {
       const before = row.by_method[baseline].outcome;
       const after = row.by_method[candidate].outcome;
-      if (before === after) continue;
+      if (before === after || before === "unavailable" || after === "unavailable") continue;
       const direction = !good.has(before) && good.has(after) ? "improved" : good.has(before) && !good.has(after) ? "regressed" : "changed";
       decisionChanges.push({ dataset_id: row.dataset_id, case_id: row.case_id, candidate, baseline_outcome: before, candidate_outcome: after, direction });
     }
   }
   const available = methodId => metrics[methodId].cases - metrics[methodId].unavailable_cases;
-  const evidence = inputs.every(({ input }) => input.dataset.synthetic)
-    && loaded.every(item => !item.recording || item.recording.adapter.synthetic || !recordings.some(r => r.path === displayPath(item.path) && r.status === "loaded"))
-    ? "synthetic" : "mixed";
+  // Only recordings that contributed ranked output (loaded, bound and with an ok case) can change the evidence label.
+  const contributing = [...methodsFor.values()].flat().filter(method => method.kind === "adapter" && method.contributes).map(method => method.synthetic);
+  const evidence = inputs.every(({ input }) => input.dataset.synthetic) && contributing.every(Boolean) ? "synthetic" : "mixed";
+
+  // Glossary ablation: the challenger's alias glossary and the cases share an author, so the verdict is also reported without it.
+  const ablation = scoreMethod(makeChallenger({ glossary: false, id: "challenger" }), inputs);
+  const ablationRec = recommend("challenger", baseline, { ...metrics, challenger: ablation }, policy);
+  const sensitivity = [{
+    candidate: "challenger", variant: "no_glossary",
+    description: "challenger with an empty alias glossary (src/methods/aliases.json groups = [])",
+    metrics: ablation, verdict: ablationRec.verdict, reasons: ablationRec.reasons,
+  }];
 
   const receipt = {
     format: FORMAT,
@@ -160,6 +192,7 @@ export function evaluate({ inputPaths, recordingPaths = [], expectAdapters = [] 
     cases,
     decision_changes: decisionChanges,
     recommendations: candidates.map(candidate => recommend(candidate, baseline, metrics, policy)),
+    sensitivity,
     passed: methodIds.every(methodId => metrics[methodId].final_wrong_scope_selections === 0),
   };
   return { ...receipt, digest: digest(receipt) };

@@ -17,16 +17,23 @@ export function renderReport(receipt) {
   push(`The question: does a candidate retrieval method earn its dependency over the better baseline? The baseline for this run is **${receipt.baseline}** (fewer false answers, then higher eligible recall, then more correct holds). Keeping the baseline is a valid result.`, "");
   push(`| Candidate | Verdict | Why |`, `| --- | --- | --- |`);
   for (const rec of receipt.recommendations) push(`| ${rec.candidate} | **${VERDICT[rec.verdict]}** | ${rec.reasons.map(cell).join("<br>")} |`);
+  for (const item of receipt.sensitivity) {
+    const main = receipt.recommendations.find(rec => rec.candidate === item.candidate);
+    const m = item.metrics;
+    const flip = main && main.verdict !== item.verdict;
+    push("", `**Sensitivity — ${item.candidate}, ${item.variant.replaceAll("_", " ")}:** ${flip ? `the verdict **flips to ${VERDICT[item.verdict]}**` : `the verdict stays ${VERDICT[item.verdict]}`} (${item.description}). Recall ${recall(m.eligible_recall)}, false answers ${m.false_answers}, correct answers ${m.correct_answers}, correct holds ${m.correct_holds}. The glossary and the cases share an author, so ${flip ? "the adoption case rests on the glossary; confirm it on held-out cases before taking the dependency" : "the verdict does not rest on the glossary alone"}.`);
+  }
   push("", `Policy: a candidate unavailable for any case is insufficient evidence. Otherwise adopt only with zero final wrong-scope selections, at most ${receipt.policy.max_false_answer_increase} more false answers, at most ${receipt.policy.max_correct_hold_decrease} fewer correct holds, no fewer correct answers, and either fewer false answers or an eligible-recall gain of at least ${receipt.policy.min_recall_gain}.`, "");
 
   push(`## Method results`, "");
-  push(`| Method | Kind | Cases run | Eligible recall (hits/denominator) | Final wrong-scope selections | Near matches ranked in top k before gate | False answers | Correct answers | Correct holds | Missed answers | Fewer than k | Unavailable |`);
-  push(`| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |`);
+  push(`| Method | Kind | Cases run | Eligible recall (hits/denominator) | Final wrong-scope selections | Near matches ranked in top k before gate | False answers | Correct answers | Correct holds | Wrong-reason holds | Missed answers | Fewer than k | Unavailable |`);
+  push(`| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |`);
   for (const method of receipt.methods) {
     const m = method.metrics;
-    push(`| ${method.id} | ${method.kind} | ${method.available_cases}/${m.cases} | ${recall(m.eligible_recall)} | ${m.final_wrong_scope_selections} | ${m.pre_gate_out_of_scope} | ${m.false_answers} | ${m.correct_answers} | ${m.correct_holds} | ${m.missed_answers} | ${m.fewer_than_k_cases} | ${m.unavailable_cases} |`);
+    push(`| ${method.id} | ${method.kind} | ${method.available_cases}/${m.cases} | ${recall(m.eligible_recall)} | ${m.final_wrong_scope_selections} | ${m.pre_gate_out_of_scope} | ${m.false_answers} | ${m.correct_answers} | ${m.correct_holds} | ${m.wrong_holds} | ${m.missed_answers} | ${m.fewer_than_k_cases} | ${m.unavailable_cases} |`);
   }
-  push("", `Eligible recall counts labelled relevant passages that were selected after the eligibility gate. The denominator sums relevant passages over cases that have any; cases with zero eligible relevant evidence are excluded from it and judged by their hold instead.`, "");
+  push("", `A hold counts as correct only when its reason matches the label (wrong-reason holds are listed separately). A method that did not run on a case gets no outcome credit (– in the case table) and is left out of decision changes.`, "");
+  push(`Eligible recall counts labelled relevant passages that were selected after the eligibility gate. The denominator sums relevant passages over cases that have any; cases with zero eligible relevant evidence are excluded from it and judged by their hold instead.`, "");
 
   push(`## Case-level decision changes against ${receipt.baseline}`, "");
   if (!receipt.decision_changes.length) push(`No candidate changed any case outcome.`, "");
@@ -44,7 +51,8 @@ export function renderReport(receipt) {
     const expected = row.expected.decision === "answer" ? `answer "${row.expected.value}"` : `hold: ${row.expected.hold_reason}`;
     const cells = methodIds.map(methodId => {
       const r = row.by_method[methodId];
-      return `${r.outcome === "correct_answer" || r.outcome === "correct_hold" ? "✓" : "✗"} ${cell(describe(r))}`;
+      const mark = r.outcome === "unavailable" ? "–" : r.outcome === "correct_answer" || r.outcome === "correct_hold" ? "✓" : "✗";
+      return `${mark} ${cell(describe(r))}`;
     });
     push(`| ${row.dataset_id} | ${row.case_id} | ${row.covers.join(", ")} | ${row.k} | ${row.eligible_count} | ${row.relevant_count} | ${cell(expected)} | ${cells.join(" | ")} |`);
   }

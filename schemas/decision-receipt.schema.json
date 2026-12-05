@@ -4,104 +4,358 @@
   "title": "retrieval-decision-lab decision receipt v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "lab_version", "evidence", "inputs", "recordings", "policy", "baseline", "methods", "cases", "decision_changes", "recommendations", "passed", "digest"],
+  "required": [
+    "format",
+    "lab_version",
+    "evidence",
+    "inputs",
+    "recordings",
+    "policy",
+    "baseline",
+    "methods",
+    "cases",
+    "decision_changes",
+    "recommendations",
+    "sensitivity",
+    "passed",
+    "digest"
+  ],
   "$defs": {
-    "outcome": { "enum": ["correct_answer", "false_answer", "correct_hold", "missed_answer"] },
-    "holdReason": { "enum": ["adapter_unavailable", "no_eligible_evidence", "stale_evidence", "conflicting_evidence"] },
+    "outcome": {
+      "enum": [
+        "correct_answer",
+        "false_answer",
+        "correct_hold",
+        "wrong_hold",
+        "missed_answer",
+        "unavailable"
+      ]
+    },
+    "holdReason": {
+      "enum": [
+        "adapter_unavailable",
+        "no_eligible_evidence",
+        "stale_evidence",
+        "conflicting_evidence"
+      ]
+    },
     "metrics": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["cases", "eligible_recall", "final_wrong_scope_selections", "pre_gate_out_of_scope", "false_answers", "correct_answers", "correct_holds", "missed_answers", "hold_reason_matches", "fewer_than_k_cases", "unavailable_cases"],
+      "required": [
+        "cases",
+        "eligible_recall",
+        "final_wrong_scope_selections",
+        "pre_gate_out_of_scope",
+        "false_answers",
+        "correct_answers",
+        "correct_holds",
+        "wrong_holds",
+        "missed_answers",
+        "hold_reason_matches",
+        "fewer_than_k_cases",
+        "unavailable_cases"
+      ],
       "properties": {
-        "cases": { "type": "integer" },
+        "cases": {
+          "type": "integer"
+        },
         "eligible_recall": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["hits", "denominator", "value"],
+          "required": [
+            "hits",
+            "denominator",
+            "value"
+          ],
           "properties": {
-            "hits": { "type": "integer" },
-            "denominator": { "type": "integer" },
-            "value": { "type": ["number", "null"] }
+            "hits": {
+              "type": "integer"
+            },
+            "denominator": {
+              "type": "integer"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
           }
         },
-        "final_wrong_scope_selections": { "type": "integer" },
-        "pre_gate_out_of_scope": { "type": "integer" },
-        "false_answers": { "type": "integer" },
-        "correct_answers": { "type": "integer" },
-        "correct_holds": { "type": "integer" },
-        "missed_answers": { "type": "integer" },
-        "hold_reason_matches": { "type": "integer" },
-        "fewer_than_k_cases": { "type": "integer" },
-        "unavailable_cases": { "type": "integer" }
+        "final_wrong_scope_selections": {
+          "type": "integer"
+        },
+        "pre_gate_out_of_scope": {
+          "type": "integer"
+        },
+        "false_answers": {
+          "type": "integer"
+        },
+        "correct_answers": {
+          "type": "integer"
+        },
+        "correct_holds": {
+          "type": "integer"
+        },
+        "wrong_holds": {
+          "type": "integer"
+        },
+        "missed_answers": {
+          "type": "integer"
+        },
+        "hold_reason_matches": {
+          "type": "integer"
+        },
+        "fewer_than_k_cases": {
+          "type": "integer"
+        },
+        "unavailable_cases": {
+          "type": "integer"
+        }
       }
     }
   },
   "properties": {
-    "format": { "const": "retrieval-decision-lab/decision-receipt@1" },
-    "lab_version": { "type": "string" },
-    "evidence": { "enum": ["synthetic", "mixed"] },
+    "format": {
+      "const": "retrieval-decision-lab/decision-receipt@1"
+    },
+    "lab_version": {
+      "type": "string"
+    },
+    "evidence": {
+      "enum": [
+        "synthetic",
+        "mixed"
+      ]
+    },
     "inputs": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["dataset_id", "path", "sha256", "passages", "cases"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dataset_id",
+          "path",
+          "sha256",
+          "passages",
+          "cases"
+        ],
         "properties": {
-          "dataset_id": { "type": "string" }, "path": { "type": "string" },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-          "passages": { "type": "integer" }, "cases": { "type": "integer" }
+          "dataset_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "passages": {
+            "type": "integer"
+          },
+          "cases": {
+            "type": "integer"
+          }
         }
       }
     },
     "recordings": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["adapter_id", "dataset_id", "path", "sha256", "status", "detail"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "adapter_id",
+          "dataset_id",
+          "path",
+          "sha256",
+          "status",
+          "detail"
+        ],
         "properties": {
-          "adapter_id": { "type": "string" }, "dataset_id": { "type": ["string", "null"] }, "path": { "type": "string" },
-          "sha256": { "type": ["string", "null"] }, "status": { "enum": ["loaded", "unavailable"] }, "detail": { "type": "string" }
+          "adapter_id": {
+            "type": "string"
+          },
+          "dataset_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "loaded",
+              "unavailable"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
         }
       }
     },
-    "policy": { "type": "object" },
-    "baseline": { "enum": ["exact", "keyword"] },
+    "policy": {
+      "type": "object"
+    },
+    "baseline": {
+      "enum": [
+        "exact",
+        "keyword"
+      ]
+    },
     "methods": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "kind", "available_cases", "metrics"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "available_cases",
+          "metrics"
+        ],
         "properties": {
-          "id": { "type": "string" }, "kind": { "enum": ["baseline", "challenger", "adapter"] },
-          "available_cases": { "type": "integer" }, "metrics": { "$ref": "#/$defs/metrics" }
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "baseline",
+              "challenger",
+              "adapter"
+            ]
+          },
+          "available_cases": {
+            "type": "integer"
+          },
+          "metrics": {
+            "$ref": "#/$defs/metrics"
+          }
         }
       }
     },
     "cases": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["dataset_id", "case_id", "covers", "k", "eligible_count", "relevant_count", "expected", "by_method"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dataset_id",
+          "case_id",
+          "covers",
+          "k",
+          "eligible_count",
+          "relevant_count",
+          "expected",
+          "by_method"
+        ],
         "properties": {
-          "dataset_id": { "type": "string" }, "case_id": { "type": "string" },
-          "covers": { "type": "array", "items": { "type": "string" } },
-          "k": { "type": "integer" }, "eligible_count": { "type": "integer" }, "relevant_count": { "type": "integer" },
-          "expected": { "type": "object" },
+          "dataset_id": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "k": {
+            "type": "integer"
+          },
+          "eligible_count": {
+            "type": "integer"
+          },
+          "relevant_count": {
+            "type": "integer"
+          },
+          "expected": {
+            "type": "object"
+          },
           "by_method": {
             "type": "object",
             "additionalProperties": {
-              "type": "object", "additionalProperties": false,
-              "required": ["decision", "value", "hold_reason", "selected", "hits", "outcome", "hold_reason_match", "fewer_than_k", "pre_gate_out_of_scope", "explanation"],
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "decision",
+                "value",
+                "hold_reason",
+                "selected",
+                "hits",
+                "outcome",
+                "hold_reason_match",
+                "fewer_than_k",
+                "pre_gate_out_of_scope",
+                "explanation"
+              ],
               "properties": {
-                "decision": { "enum": ["answer", "hold"] },
-                "value": { "type": ["string", "null"] },
-                "hold_reason": { "anyOf": [{ "$ref": "#/$defs/holdReason" }, { "type": "null" }] },
-                "selected": { "type": "array", "items": { "type": "string" } },
-                "hits": { "type": "integer" },
-                "outcome": { "$ref": "#/$defs/outcome" },
-                "hold_reason_match": { "type": ["boolean", "null"] },
-                "fewer_than_k": { "type": "boolean" },
-                "pre_gate_out_of_scope": { "type": "integer" },
-                "explanation": { "type": ["string", "null"] }
+                "decision": {
+                  "enum": [
+                    "answer",
+                    "hold"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hold_reason": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/holdReason"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "selected": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "hits": {
+                  "type": "integer"
+                },
+                "outcome": {
+                  "$ref": "#/$defs/outcome"
+                },
+                "hold_reason_match": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "fewer_than_k": {
+                  "type": "boolean"
+                },
+                "pre_gate_out_of_scope": {
+                  "type": "integer"
+                },
+                "explanation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
               }
             }
           }
@@ -111,28 +365,124 @@
     "decision_changes": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["dataset_id", "case_id", "candidate", "baseline_outcome", "candidate_outcome", "direction"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dataset_id",
+          "case_id",
+          "candidate",
+          "baseline_outcome",
+          "candidate_outcome",
+          "direction"
+        ],
         "properties": {
-          "dataset_id": { "type": "string" }, "case_id": { "type": "string" }, "candidate": { "type": "string" },
-          "baseline_outcome": { "$ref": "#/$defs/outcome" }, "candidate_outcome": { "$ref": "#/$defs/outcome" },
-          "direction": { "enum": ["improved", "regressed", "changed"] }
+          "dataset_id": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          },
+          "candidate": {
+            "type": "string"
+          },
+          "baseline_outcome": {
+            "$ref": "#/$defs/outcome"
+          },
+          "candidate_outcome": {
+            "$ref": "#/$defs/outcome"
+          },
+          "direction": {
+            "enum": [
+              "improved",
+              "regressed",
+              "changed"
+            ]
+          }
         }
       }
     },
     "recommendations": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["candidate", "baseline", "verdict", "reasons"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate",
+          "baseline",
+          "verdict",
+          "reasons"
+        ],
         "properties": {
-          "candidate": { "type": "string" }, "baseline": { "type": "string" },
-          "verdict": { "enum": ["adopt_candidate", "keep_baseline", "insufficient_evidence"] },
-          "reasons": { "type": "array", "items": { "type": "string" } }
+          "candidate": {
+            "type": "string"
+          },
+          "baseline": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "adopt_candidate",
+              "keep_baseline",
+              "insufficient_evidence"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     },
-    "passed": { "type": "boolean" },
-    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    "sensitivity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate",
+          "variant",
+          "description",
+          "metrics",
+          "verdict",
+          "reasons"
+        ],
+        "properties": {
+          "candidate": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "metrics": {
+            "$ref": "#/$defs/metrics"
+          },
+          "verdict": {
+            "enum": [
+              "adopt_candidate",
+              "keep_baseline",
+              "insufficient_evidence"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
   }
 }

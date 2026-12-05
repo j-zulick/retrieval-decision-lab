@@ -36,10 +36,10 @@ The receipt reports, per method:
 - eligible recall, with its denominator
 - final wrong-scope selections (must be 0)
 - near matches the method ranked inside k before the gate
-- false answers, correct answers, correct holds and missed answers
+- false answers, correct answers, correct holds (matching reason), wrong-reason holds and missed answers
 - fewer-than-k cases and unavailable cases
 
-It also lists every case where a candidate's outcome differs from the baseline's.
+It also lists every case where a candidate's outcome differs from the baseline's, and a glossary-free sensitivity run of the challenger.
 
 The full contract is in [docs/FORMATS.md](docs/FORMATS.md).
 
@@ -64,12 +64,12 @@ No fork or provider call happens inside this lab.
 ## Fixture limits
 
 - **Small and synthetic.** There are 2 datasets, 19 cases and 42 passages, with 17 labelled relevant passages in the recall denominator. Treat the numbers as behaviour on constructed cases, not as estimates for a real catalog. One changed case moves recall by about 0.06.
-- **Shared author.** The same author wrote the cases, the labels and the challenger's alias glossary. The challenger's advantage on alias cases (AHC, BB shell, thru-axle, tires) is therefore an upper bound. A glossary written independently of the cases, or a held-out case set, is needed before trusting the gap.
+- **Shared author, and the verdict depends on it.** The same author wrote the cases, the labels and the challenger's alias glossary. With the glossary emptied, the challenger's verdict **flips to keep_baseline**: recall 14/17 (gain 0), 2 false answers, 9 correct answers against keyword's 10. Its new misses are `nf-bb-2023-l`, `nf-seatpost-2024-s` and `lc-ahc-2008-us`, and `lc-tow-2012-us` becomes a false answer. Every receipt reports this ablation under `sensitivity`, and the report prints it next to the recommendation. Treat `adopt_candidate` as conditional on a glossary that holds up on held-out cases the glossary author did not see.
 - **Two challenger bugs fixed after the first evaluation.** Both were in token handling: plural folding ran after alias matching, and stopwords were then checked after folding. They were fixed once, generally, and no labels or thresholds changed. Both are recorded in CHANGELOG.md.
 - **Exact baseline uses corpus order.** Its false answers on competing-passage cases reflect the order passages are listed in, by design (spec-sheet order). The keyword baseline breaks ties by passage id.
 - **One known challenger miss.** `lc-rear-brakes-2006-us`: the only rear-brake passage has expired, and the challenger answers with the eligible front-rotor passage. Every method makes this false answer. The stale hold works only when nothing else eligible clears the coverage floor.
 - **Answer composition is simple.** The answer is the top selected passage's value. Conflict is checked only against that passage's attribute. There is no multi-passage synthesis.
-- **Holds from an unavailable adapter count as correct holds when a hold was expected.** That is why any unavailable case makes a candidate `insufficient_evidence`.
+- **Holds are scored by reason.** A hold counts as correct only when its reason matches the label; a hold with the wrong reason is counted under `wrong_holds`. A method that did not run on a case gets outcome `unavailable` and no credit, and that case is left out of its decision changes. Any unavailable case makes a candidate `insufficient_evidence`.
 - **No live data.** No DeepSearcher recording exists yet, so the default run reports `deepsearcher` as unavailable (`insufficient_evidence`). `fixtures/recordings/sample-replay.land-cruiser.json` is a hand-written synthetic recording used only by tests.
 
 ## Reference

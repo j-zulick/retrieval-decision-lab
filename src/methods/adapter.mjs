@@ -32,6 +32,9 @@ export function adapterMethod(adapterId, bound) {
   return {
     id: adapterId,
     kind: "adapter",
+    // Evidence labelling (Erratum 2): only a bound recording with at least one ok case contributes ranked evidence.
+    contributes: bound?.status === "loaded" && bound.recording.cases.some(entry => entry.status === "ok"),
+    synthetic: bound?.status === "loaded" ? bound.recording.adapter.synthetic : true,
     rank({ kase, passages }) {
       if (!bound || bound.status !== "loaded") return { available: false, detail: bound?.detail ?? "recording_missing", ranked: [], unknown: 0 };
       const entry = byCase.get(kase.id);

@@ -50,9 +50,10 @@ function main(argv) {
       console.log(`evidence: ${receipt.evidence}; baseline: ${receipt.baseline}; passed: ${receipt.passed}`);
       for (const method of receipt.methods) {
         const m = method.metrics;
-        console.log(`${method.id.padEnd(12)} recall ${m.eligible_recall.hits}/${m.eligible_recall.denominator}  wrong-scope ${m.final_wrong_scope_selections}  false ${m.false_answers}  correct-holds ${m.correct_holds}  missed ${m.missed_answers}  unavailable ${m.unavailable_cases}`);
+        console.log(`${method.id.padEnd(12)} recall ${m.eligible_recall.hits}/${m.eligible_recall.denominator}  wrong-scope ${m.final_wrong_scope_selections}  false ${m.false_answers}  correct-holds ${m.correct_holds}  wrong-holds ${m.wrong_holds}  missed ${m.missed_answers}  unavailable ${m.unavailable_cases}`);
       }
       for (const rec of receipt.recommendations) console.log(`recommendation ${rec.candidate}: ${rec.verdict}`);
+      for (const item of receipt.sensitivity) console.log(`sensitivity ${item.candidate} ${item.variant}: ${item.verdict} (recall ${item.metrics.eligible_recall.hits}/${item.metrics.eligible_recall.denominator}, false ${item.metrics.false_answers}, correct answers ${item.metrics.correct_answers})`);
       console.log(`receipt digest ${receipt.digest}`);
     }
     return receipt.passed ? 0 : 1;

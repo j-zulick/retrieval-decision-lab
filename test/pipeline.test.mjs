@@ -73,9 +73,23 @@ test("an unavailable adapter holds every case without throwing", () => {
   const result = runCase(missing, input, input.cases[0]);
   assert.equal(result.available, false);
   assert.equal(result.hold_reason, "adapter_unavailable");
-  assert.equal(outcomeOf(result, input.labels.c1.expected), "missed_answer");
+  assert.equal(outcomeOf(result, input.labels.c1.expected), "unavailable");
   const unbound = adapterMethod("deepsearcher", undefined);
   assert.equal(runCase(unbound, input, input.cases[0]).hold_reason, "adapter_unavailable");
+});
+
+test("a method that mutates its view cannot change eligibility", () => {
+  const input = miniInput({ passages: [passage("p1")], label: { relevant: ["p1"], expected: { decision: "answer", value: "12x148" }, note: "" } });
+  const vandal = { id: "vandal", kind: "adapter", rank: ({ kase, passages }) => { kase.scope.year = 1999; passages[0].scope.year = 1999; return { available: true, detail: "ok", ranked: [{ id: "p1", explanation: "x" }] }; } };
+  assert.equal(runCase(vandal, input, input.cases[0]).decision, "answer");
+  assert.equal(input.passages[0].scope.year, 2024);
+  assert.equal(input.cases[0].scope.year, 2024);
+});
+
+test("wrong-reason holds are not correct holds", () => {
+  assert.equal(outcomeOf({ available: true, decision: "hold", hold_reason: "no_eligible_evidence" }, { decision: "hold", hold_reason: "stale_evidence" }), "wrong_hold");
+  assert.equal(outcomeOf({ available: true, decision: "hold", hold_reason: "stale_evidence" }, { decision: "hold", hold_reason: "stale_evidence" }), "correct_hold");
+  assert.equal(outcomeOf({ available: false, decision: "hold", hold_reason: "adapter_unavailable" }, { decision: "hold", hold_reason: "stale_evidence" }), "unavailable");
 });
 
 test("methods never see attribute, value or labels", () => {
