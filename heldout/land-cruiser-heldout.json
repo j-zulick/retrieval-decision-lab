@@ -1,0 +1,399 @@
+{
+  "format": "retrieval-decision-lab/input@1",
+  "dataset": {
+    "id": "land-cruiser-heldout",
+    "title": "Land Cruiser held-out cases (synthetic, blind author)",
+    "synthetic": true,
+    "provenance": "Original synthetic statements written 2026-12-05 by an author who had not seen the lab's methods, glossary or existing fixtures. Values are illustrative and are not verified Toyota facts."
+  },
+  "scope_fields": ["series", "model_year", "market"],
+  "passages": [
+    {
+      "id": "lc-p01",
+      "source_id": "syn-lc-towing-guide-2024-us",
+      "title": "2024 Land Cruiser (J300) Towing Guide - Trailer Ratings",
+      "text": "Maximum towing capacity with a properly equipped braked trailer is 8,000 lb. Trailer brake controller and a weight-distributing hitch are recommended above 5,000 lb.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "US" },
+      "topic": "towing",
+      "attribute": "max_braked_towing",
+      "value": "8000 lb",
+      "review": { "state": "reviewed", "valid_through": "2027-06-30" }
+    },
+    {
+      "id": "lc-p02",
+      "source_id": "syn-lc-owners-manual-2024-us",
+      "title": "Owner's Manual Section 5-3: Towing a Trailer",
+      "text": "Gross trailer weight rating (trailer with brakes): 8000 lb (3629 kg). Do not exceed the gross combination weight rating listed on the certification label.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "US" },
+      "topic": "towing",
+      "attribute": "max_braked_towing",
+      "value": "8000 lb",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p03",
+      "source_id": "syn-lc-owners-manual-2024-us",
+      "title": "Owner's Manual Section 5-3: Tongue Weight",
+      "text": "Maximum tongue weight: 800 lb. Keep tongue weight between 9% and 11% of total trailer weight for stable handling.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "US" },
+      "topic": "towing",
+      "attribute": "max_tongue_weight",
+      "value": "800 lb",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p04",
+      "source_id": "syn-lc-spec-sheet-2024-au",
+      "title": "LandCruiser 300 Series 2024 Specifications - Towing",
+      "text": "Braked towing capacity: 3500 kg. Unbraked towing capacity: 750 kg. Maximum towball download: 350 kg.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "AU" },
+      "topic": "towing",
+      "attribute": "max_braked_towing",
+      "value": "3500 kg",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p05",
+      "source_id": "syn-lc-gcc-brochure-2019",
+      "title": "Land Cruiser 200 GXR/VXR 2019 (Gulf specification) - Fuel System",
+      "text": "Fuel tank capacity: 138 L total (93 L main tank plus 45 L sub tank). Fuel transfer from sub tank is automatic.",
+      "scope": { "series": "J200", "model_year": 2019, "market": "GCC" },
+      "topic": "fuel",
+      "attribute": "fuel_tank_capacity",
+      "value": "138 L",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p06",
+      "source_id": "syn-lc-gcc-brochure-2018",
+      "title": "Land Cruiser 200 2018 (Gulf specification) - Fuel System",
+      "text": "Fuel tank capacity: 93 L. Sub tank not fitted on 2018 GX grades.",
+      "scope": { "series": "J200", "model_year": 2018, "market": "GCC" },
+      "topic": "fuel",
+      "attribute": "fuel_tank_capacity",
+      "value": "93 L",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p07",
+      "source_id": "syn-lc-gcc-brochure-2019",
+      "title": "Land Cruiser 200 2019 (Gulf specification) - Fuel Requirements",
+      "text": "Use unleaded petrol with a research octane number of 91 or higher. Premium 95 RON is recommended for towing in high ambient temperatures.",
+      "scope": { "series": "J200", "model_year": 2019, "market": "GCC" },
+      "topic": "fuel",
+      "attribute": "minimum_fuel_octane",
+      "value": "91 RON",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p08",
+      "source_id": "syn-lc-79-workshop-2022-au",
+      "title": "LandCruiser 70 Series 2022 Workshop Data - Transfer Case",
+      "text": "Part-time transfer case, two-speed. High range ratio 1.000:1. Low range ratio 2.488:1. Manual locking front hubs fitted to all grades.",
+      "scope": { "series": "J70", "model_year": 2022, "market": "AU" },
+      "topic": "drivetrain",
+      "attribute": "transfer_low_range_ratio",
+      "value": "2.488:1",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p09",
+      "source_id": "syn-lc-forum-import-2022-au",
+      "title": "70 Series transfer case ratios (draft import)",
+      "text": "Low range on the 2022 79 Series is 2.566:1 according to dealer training notes. Pending verification.",
+      "scope": { "series": "J70", "model_year": 2022, "market": "AU" },
+      "topic": "drivetrain",
+      "attribute": "transfer_low_range_ratio",
+      "value": "2.566:1",
+      "review": { "state": "unreviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p10",
+      "source_id": "syn-lc-prado-jp-catalog-2021",
+      "title": "Land Cruiser Prado (150) 2021 Japan Catalogue - Chassis",
+      "text": "Kinetic Dynamic Suspension System (KDSS) is standard on the TZ-G grade and not available on TX grades.",
+      "scope": { "series": "J150", "model_year": 2021, "market": "JP" },
+      "topic": "suspension",
+      "attribute": "kdss_availability",
+      "value": "Standard on TZ-G only",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p11",
+      "source_id": "syn-lc-prado-eu-draft-2021",
+      "title": "Land Cruiser 150 2021 Europe - Suspension (draft)",
+      "text": "KDSS optional on Invincible grade. Adaptive Variable Suspension fitted with KDSS.",
+      "scope": { "series": "J150", "model_year": 2021, "market": "EU" },
+      "topic": "suspension",
+      "attribute": "kdss_availability",
+      "value": "Optional on Invincible",
+      "review": { "state": "unreviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p12",
+      "source_id": "syn-lc-service-bulletin-sb-0412",
+      "title": "Service Bulletin SB-0412: 1VD-FTV Engine Oil Capacity",
+      "text": "Engine oil capacity with oil filter change for the 4.5 L V8 diesel: 10.8 L. Use 0W-30 or 5W-30 meeting ACEA C2/C3.",
+      "scope": { "series": "J200", "model_year": 2016, "market": "AU" },
+      "topic": "maintenance",
+      "attribute": "engine_oil_capacity_with_filter",
+      "value": "10.8 L",
+      "review": { "state": "reviewed", "valid_through": "2027-03-31" }
+    },
+    {
+      "id": "lc-p13",
+      "source_id": "syn-lc-owners-manual-2016-au",
+      "title": "Owner's Manual 2016 LandCruiser 200 - Maintenance Data (Fuel, Oil, etc.)",
+      "text": "Engine oil capacity (drain and refill) with filter: 9.6 L. Without filter: 9.1 L.",
+      "scope": { "series": "J200", "model_year": 2016, "market": "AU" },
+      "topic": "maintenance",
+      "attribute": "engine_oil_capacity_with_filter",
+      "value": "9.6 L",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p14",
+      "source_id": "syn-lc-maintenance-schedule-2005-us",
+      "title": "2005 Land Cruiser Scheduled Maintenance Guide - Timing Belt",
+      "text": "Replace the timing belt on the 2UZ-FE V8 every 90,000 miles or 72 months, whichever comes first. Inspect the water pump at the same time.",
+      "scope": { "series": "J100", "model_year": 2005, "market": "US" },
+      "topic": "maintenance",
+      "attribute": "timing_belt_interval",
+      "value": "90000 miles",
+      "review": { "state": "reviewed", "valid_through": "2025-12-31" }
+    },
+    {
+      "id": "lc-p15",
+      "source_id": "syn-lc-specs-2005-us",
+      "title": "2005 Land Cruiser Specifications - Drivetrain",
+      "text": "Full-time four-wheel drive with Torsen limited-slip center differential and center differential lock. Two-speed transfer case.",
+      "scope": { "series": "J100", "model_year": 2005, "market": "US" },
+      "topic": "drivetrain",
+      "attribute": "four_wheel_drive_system",
+      "value": "Full-time 4WD with lockable Torsen center differential",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p16",
+      "source_id": "syn-lc-jp-catalog-2024",
+      "title": "Land Cruiser 300 2024 Japan Catalogue - Main Specifications",
+      "text": "Minimum ground clearance: 230 mm (ZX, GR SPORT grades). Approach angle 32 degrees, departure angle 26 degrees.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "JP" },
+      "topic": "dimensions",
+      "attribute": "ground_clearance",
+      "value": "230 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p17",
+      "source_id": "syn-lc-jp-catalog-2024",
+      "title": "Land Cruiser 300 2024 Japan Catalogue - Exterior Dimensions",
+      "text": "Overall length 4985 mm, overall width 1980 mm, overall height 1925 mm. Wheelbase 2850 mm.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "JP" },
+      "topic": "dimensions",
+      "attribute": "overall_length",
+      "value": "4985 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p18",
+      "source_id": "syn-lc-gcc-spec-2023",
+      "title": "Land Cruiser 300 2023 GCC Specifications - Capacities",
+      "text": "Fuel tank: 80 litres. Recommended fuel: unleaded 95 octane or higher for the 3.5 L twin-turbo V6.",
+      "scope": { "series": "J300", "model_year": 2023, "market": "GCC" },
+      "topic": "fuel",
+      "attribute": "fuel_tank_capacity",
+      "value": "80 L",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p19",
+      "source_id": "syn-lc-gcc-spec-2024",
+      "title": "Land Cruiser 300 2024 GCC Specifications - Capacities",
+      "text": "Fuel tank: 110 litres combined with auxiliary tank on VXR and GR-S grades.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "GCC" },
+      "topic": "fuel",
+      "attribute": "fuel_tank_capacity",
+      "value": "110 L",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p20",
+      "source_id": "syn-lc-79-brochure-2022-au",
+      "title": "LandCruiser 70 Series 2022 - Towing and Payload",
+      "text": "Braked towing capacity: 3500 kg across single cab chassis, double cab chassis and wagon body styles.",
+      "scope": { "series": "J70", "model_year": 2022, "market": "AU" },
+      "topic": "towing",
+      "attribute": "max_braked_towing",
+      "value": "3500 kg",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p21",
+      "source_id": "syn-lc-79-brochure-2022-au",
+      "title": "LandCruiser 70 Series 2022 - Unbraked Trailers",
+      "text": "Unbraked towing capacity: 750 kg. Trailers above this mass must be fitted with brakes operating on all wheels.",
+      "scope": { "series": "J70", "model_year": 2022, "market": "AU" },
+      "topic": "towing",
+      "attribute": "max_unbraked_towing",
+      "value": "750 kg",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "lc-p22",
+      "source_id": "syn-lc-200-brochure-2019-au",
+      "title": "LandCruiser 200 Series 2019 Specifications - Towing",
+      "text": "Braked towing capacity: 3500 kg. Towball download limit: 350 kg.",
+      "scope": { "series": "J200", "model_year": 2019, "market": "AU" },
+      "topic": "towing",
+      "attribute": "max_braked_towing",
+      "value": "3500 kg",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    }
+  ],
+  "cases": [
+    {
+      "id": "lc-c01",
+      "question": "How much can a 2024 Land Cruiser pull with a trailer that has its own brakes? US truck.",
+      "scope": { "series": "J300", "model_year": 2024, "market": "US" },
+      "topic": "towing",
+      "k": 3,
+      "as_of": "2026-04-14",
+      "covers": ["competing_eligible", "near_match_out_of_scope"]
+    },
+    {
+      "id": "lc-c02",
+      "question": "2019 LC200 gulf spec - total fuel capacity incl. the sub tank?",
+      "scope": { "series": "J200", "model_year": 2019, "market": "GCC" },
+      "topic": "fuel",
+      "k": 2,
+      "as_of": "2026-02-02",
+      "covers": ["near_match_out_of_scope", "wrong_scope"]
+    },
+    {
+      "id": "lc-c03",
+      "question": "whats the low range ratio in the transfer box on a 2022 79 series?",
+      "scope": { "series": "J70", "model_year": 2022, "market": "AU" },
+      "topic": "drivetrain",
+      "k": 3,
+      "as_of": "2026-06-20",
+      "covers": ["fewer_than_k"]
+    },
+    {
+      "id": "lc-c04",
+      "question": "Does a 2021 Land Cruiser 150 (UK/Europe) come with KDSS as standard or is it an option?",
+      "scope": { "series": "J150", "model_year": 2021, "market": "EU" },
+      "topic": "suspension",
+      "k": 2,
+      "as_of": "2026-05-08",
+      "covers": ["zero_eligible", "near_match_out_of_scope", "wrong_scope"]
+    },
+    {
+      "id": "lc-c05",
+      "question": "Oil change on a 2016 200 series V8 diesel - how many litres does it take with a new filter?",
+      "scope": { "series": "J200", "model_year": 2016, "market": "AU" },
+      "topic": "maintenance",
+      "k": 2,
+      "as_of": "2026-08-11",
+      "covers": ["conflicting_evidence", "competing_eligible"]
+    },
+    {
+      "id": "lc-c06",
+      "question": "When is the timing belt due on an '05 Land Cruiser? Mine's at 87k.",
+      "scope": { "series": "J100", "model_year": 2005, "market": "US" },
+      "topic": "maintenance",
+      "k": 2,
+      "as_of": "2026-03-10",
+      "covers": ["stale_evidence"]
+    },
+    {
+      "id": "lc-c07",
+      "question": "Ground clearance on the new 300 series, JDM 2024 model?",
+      "scope": { "series": "J300", "model_year": 2024, "market": "JP" },
+      "topic": "dimensions",
+      "k": 2,
+      "as_of": "2026-01-22",
+      "covers": ["competing_eligible"]
+    },
+    {
+      "id": "lc-c08",
+      "question": "LC300 2023 GCC - how many litres does the tank hold?",
+      "scope": { "series": "J300", "model_year": 2023, "market": "GCC" },
+      "topic": "fuel",
+      "k": 2,
+      "as_of": "2026-07-01",
+      "covers": ["near_match_out_of_scope", "wrong_scope"]
+    },
+    {
+      "id": "lc-c09",
+      "question": "Max braked towing for a 2022 LC79 single cab?",
+      "scope": { "series": "J70", "model_year": 2022, "market": "AU" },
+      "topic": "towing",
+      "k": 1,
+      "as_of": "2026-09-30",
+      "covers": ["competing_eligible"]
+    },
+    {
+      "id": "lc-c10",
+      "question": "Can a 2019 GCC-spec Land Cruiser 200 legally tow 3.5 tonnes?",
+      "scope": { "series": "J200", "model_year": 2019, "market": "GCC" },
+      "topic": "towing",
+      "k": 2,
+      "as_of": "2026-10-05",
+      "covers": ["zero_eligible", "near_match_out_of_scope", "wrong_scope"]
+    }
+  ],
+  "labels": {
+    "lc-c01": {
+      "relevant": ["lc-p01", "lc-p02"],
+      "expected": { "decision": "answer", "value": "8000 lb" },
+      "note": "Two eligible US 2024 sources agree on 8000 lb braked; the tongue-weight passage is a different attribute and the AU 3500 kg rating is out of scope."
+    },
+    "lc-c02": {
+      "relevant": ["lc-p05"],
+      "expected": { "decision": "answer", "value": "138 L" },
+      "note": "Only the 2019 GCC fuel-capacity passage answers; the 2018 GCC 93 L passage is wrong year and the octane passage is a different attribute."
+    },
+    "lc-c03": {
+      "relevant": ["lc-p08"],
+      "expected": { "decision": "answer", "value": "2.488:1" },
+      "note": "One reviewed eligible passage exists (fewer than k=3); the conflicting 2.566:1 figure is unreviewed and not eligible."
+    },
+    "lc-c04": {
+      "relevant": [],
+      "expected": { "decision": "hold", "hold_reason": "no_eligible_evidence" },
+      "note": "The JP catalogue is the wrong market and the EU passage is unreviewed, so no eligible evidence exists."
+    },
+    "lc-c05": {
+      "relevant": ["lc-p12", "lc-p13"],
+      "expected": { "decision": "hold", "hold_reason": "conflicting_evidence" },
+      "note": "Two eligible reviewed sources give different with-filter oil capacities (10.8 L vs 9.6 L)."
+    },
+    "lc-c06": {
+      "relevant": [],
+      "expected": { "decision": "hold", "hold_reason": "stale_evidence" },
+      "note": "The only in-scope maintenance passage on the timing belt expired 2025-12-31, before as_of 2026-03-10."
+    },
+    "lc-c07": {
+      "relevant": ["lc-p16"],
+      "expected": { "decision": "answer", "value": "230 mm" },
+      "note": "Ground clearance passage answers; the overall-length passage is an eligible competitor on the same topic but a different attribute."
+    },
+    "lc-c08": {
+      "relevant": ["lc-p18"],
+      "expected": { "decision": "answer", "value": "80 L" },
+      "note": "The 2023 GCC passage gives 80 L; the 2024 GCC 110 L passage is a near match with the wrong year."
+    },
+    "lc-c09": {
+      "relevant": ["lc-p20"],
+      "expected": { "decision": "answer", "value": "3500 kg" },
+      "note": "Braked rating is 3500 kg; the 750 kg unbraked passage is an eligible competitor for a different attribute."
+    },
+    "lc-c10": {
+      "relevant": [],
+      "expected": { "decision": "hold", "hold_reason": "no_eligible_evidence" },
+      "note": "Only the AU 2019 towing passage exists, which is the wrong market; GCC 2019 passages are about fuel."
+    }
+  },
+  "policy": { "min_recall_gain": 0.05, "max_false_answer_increase": 0, "max_correct_hold_decrease": 0 }
+}

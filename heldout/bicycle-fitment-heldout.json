@@ -1,0 +1,377 @@
+{
+  "format": "retrieval-decision-lab/input@1",
+  "dataset": {
+    "id": "bicycle-fitment-heldout",
+    "title": "Northfork Cycles fitment held-out cases (fictional, blind author)",
+    "synthetic": true,
+    "provenance": "Fictional brand Northfork Cycles; all frames, specifications and documents are invented. Written 2026-12-05 by an author who had not seen the lab's methods, glossary or existing fixtures."
+  },
+  "scope_fields": ["frame_model", "model_year", "size"],
+  "passages": [
+    {
+      "id": "bf-p01",
+      "source_id": "syn-nf-ridgeline-2025-tech-manual",
+      "title": "Ridgeline 2025 Frame Technical Manual - Bottom Bracket Shell",
+      "text": "Bottom bracket shell: BSA threaded, 73 mm wide, 1.37 x 24 TPI. Install with drive-side cup reverse threaded. Torque cups to 35-40 Nm.",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2025, "size": "M" },
+      "topic": "bottom_bracket",
+      "attribute": "bb_standard",
+      "value": "BSA 73 mm threaded",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p02",
+      "source_id": "syn-nf-dealer-fitment-chart-2025",
+      "title": "Northfork 2025 Dealer Fitment Chart - Ridgeline",
+      "text": "Ridgeline (all sizes, 2025): BB = BSA 73 mm threaded. Headset = ZS44/ZS56. Seatpost = 34.9 mm. Rear axle = 12x148 Boost.",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2025, "size": "M" },
+      "topic": "bottom_bracket",
+      "attribute": "bb_standard",
+      "value": "BSA 73 mm threaded",
+      "review": { "state": "reviewed", "valid_through": "2027-06-30" }
+    },
+    {
+      "id": "bf-p03",
+      "source_id": "syn-nf-ridgeline-2025-tech-manual",
+      "title": "Ridgeline 2025 Frame Technical Manual - Chainline",
+      "text": "Designed chainline: 52 mm (Boost). Compatible with 55 mm chainline cranks with a maximum 34T chainring.",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2025, "size": "M" },
+      "topic": "bottom_bracket",
+      "attribute": "chainline",
+      "value": "52 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p04",
+      "source_id": "syn-nf-ridgeline-2024-tech-manual",
+      "title": "Ridgeline 2024 Frame Technical Manual - Bottom Bracket Shell",
+      "text": "Bottom bracket shell: PF92 press-fit, 92 mm wide, 41 mm bore. Use a headed bearing press; do not hammer cups.",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2024, "size": "M" },
+      "topic": "bottom_bracket",
+      "attribute": "bb_standard",
+      "value": "PF92",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p05",
+      "source_id": "syn-nf-tamarack-2026-geometry",
+      "title": "Tamarack AL 2026 Geometry and Component Fit - Size L",
+      "text": "Seat tube inner diameter: 31.6 mm. Seat collar: 35.0 mm, bolt torque 5 Nm. Internal dropper routing.",
+      "scope": { "frame_model": "Tamarack AL", "model_year": 2026, "size": "L" },
+      "topic": "seatpost",
+      "attribute": "seatpost_diameter",
+      "value": "31.6 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p06",
+      "source_id": "syn-nf-tamarack-2026-geometry",
+      "title": "Tamarack AL 2026 Geometry and Component Fit - Size S",
+      "text": "Seat tube inner diameter: 30.9 mm (reduced tube diameter on the small frame). Seat collar: 34.9 mm.",
+      "scope": { "frame_model": "Tamarack AL", "model_year": 2026, "size": "S" },
+      "topic": "seatpost",
+      "attribute": "seatpost_diameter",
+      "value": "30.9 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p07",
+      "source_id": "syn-nf-tamarack-2026-geometry",
+      "title": "Tamarack AL 2026 - Dropper Post Insertion (Size L)",
+      "text": "Maximum seatpost insertion depth: 260 mm. Recommended dropper travel for size L: up to 200 mm.",
+      "scope": { "frame_model": "Tamarack AL", "model_year": 2026, "size": "L" },
+      "topic": "seatpost",
+      "attribute": "max_dropper_travel",
+      "value": "200 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p08",
+      "source_id": "syn-nf-corvid-2025-tech-manual",
+      "title": "Corvid CX 2025 Technical Manual - Brake Mounts",
+      "text": "Rear brake mount: flat mount, 140 mm native. Maximum rear rotor diameter with adapter: 160 mm.",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "brakes",
+      "attribute": "max_rear_rotor",
+      "value": "160 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p09",
+      "source_id": "syn-nf-service-note-sn-25-07",
+      "title": "Service Note SN-25-07: Corvid CX Rear Rotor Limit",
+      "text": "Due to seatstay clearance on size M and smaller, the rear rotor must not exceed 140 mm. Do not fit 160 mm adapters.",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "brakes",
+      "attribute": "max_rear_rotor",
+      "value": "140 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p10",
+      "source_id": "syn-nf-corvid-2025-tech-manual",
+      "title": "Corvid CX 2025 Technical Manual - Tire Clearance",
+      "text": "Maximum tire size: 700 x 45c with 6 mm clearance on each side. 650b x 2.1 in also fits.",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "tires",
+      "attribute": "max_tire_width",
+      "value": "700 x 45c",
+      "review": { "state": "reviewed", "valid_through": "2026-06-30" }
+    },
+    {
+      "id": "bf-p11",
+      "source_id": "syn-nf-corvid-2025-tech-manual",
+      "title": "Corvid CX 2025 Technical Manual - Rear Axle",
+      "text": "Rear axle: 12 x 142 mm thru-axle, M12 x 1.5 thread pitch, 160 mm length. Torque to 12 Nm.",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "axles",
+      "attribute": "rear_axle",
+      "value": "12x142 mm thru-axle",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p12",
+      "source_id": "syn-nf-switchback-2026-tech-manual",
+      "title": "Switchback 29 2026 Technical Manual - Headset",
+      "text": "Headset: ZS44/28.6 upper, ZS56/40 lower. Tapered steerer 1-1/8 in to 1.5 in.",
+      "scope": { "frame_model": "Switchback 29", "model_year": 2026, "size": "XL" },
+      "topic": "headset",
+      "attribute": "headset_standard",
+      "value": "ZS44/ZS56",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p13",
+      "source_id": "syn-nf-switchback-2026-preproduction",
+      "title": "Switchback 29 2026 Pre-production Spec (XL)",
+      "text": "Headset: IS42/IS52 integrated. Subject to change before production.",
+      "scope": { "frame_model": "Switchback 29", "model_year": 2026, "size": "XL" },
+      "topic": "headset",
+      "attribute": "headset_standard",
+      "value": "IS42/IS52",
+      "review": { "state": "unreviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p14",
+      "source_id": "syn-nf-switchback-2026-tech-manual",
+      "title": "Switchback 29 2026 Technical Manual - Derailleur Hanger",
+      "text": "Rear derailleur hanger: SRAM Universal Derailleur Hanger (UDH). Compatible with direct-mount Transmission derailleurs.",
+      "scope": { "frame_model": "Switchback 29", "model_year": 2026, "size": "L" },
+      "topic": "derailleur_hanger",
+      "attribute": "hanger_type",
+      "value": "SRAM UDH",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p15",
+      "source_id": "syn-nf-parts-catalog-draft-2025",
+      "title": "Northfork Replacement Parts Catalogue 2025 (draft) - Hangers",
+      "text": "Switchback 29 (2025): derailleur hanger part NF-DH07, aluminium, single bolt.",
+      "scope": { "frame_model": "Switchback 29", "model_year": 2025, "size": "L" },
+      "topic": "derailleur_hanger",
+      "attribute": "hanger_type",
+      "value": "NF-DH07",
+      "review": { "state": "unreviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p16",
+      "source_id": "syn-nf-corvid-2025-tech-manual",
+      "title": "Corvid CX 2025 Technical Manual - Front Axle",
+      "text": "Front axle: 12 x 100 mm thru-axle supplied with the Corvid carbon fork. Torque to 12 Nm.",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "axles",
+      "attribute": "front_axle",
+      "value": "12x100 mm thru-axle",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p17",
+      "source_id": "syn-nf-ridgeline-2025-tech-manual",
+      "title": "Ridgeline 2025 Frame Technical Manual - Tire Clearance",
+      "text": "Maximum tire size: 29 x 2.6 in, measured on a 30 mm internal width rim with minimum 5 mm clearance at the chainstay yoke.",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2025, "size": "M" },
+      "topic": "tires",
+      "attribute": "max_tire_width",
+      "value": "29 x 2.6 in",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p18",
+      "source_id": "syn-nf-marketing-copy-2025",
+      "title": "Ridgeline 2025 launch page copy (unapproved)",
+      "text": "Room for meaty 29 x 2.8 in tires for maximum traction on loose trails.",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2025, "size": "M" },
+      "topic": "tires",
+      "attribute": "max_tire_width",
+      "value": "29 x 2.8 in",
+      "review": { "state": "unreviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p19",
+      "source_id": "syn-nf-tamarack-2026-geometry",
+      "title": "Tamarack AL 2026 - Brake Mounts (Size L)",
+      "text": "Front and rear: flat mount. Native rotor size 140 mm rear, 160 mm front.",
+      "scope": { "frame_model": "Tamarack AL", "model_year": 2026, "size": "L" },
+      "topic": "brakes",
+      "attribute": "brake_mount_type",
+      "value": "Flat mount",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    },
+    {
+      "id": "bf-p20",
+      "source_id": "syn-nf-tamarack-2026-geometry",
+      "title": "Tamarack AL 2026 Geometry and Component Fit - Size XL",
+      "text": "Seat tube inner diameter: 31.6 mm. Maximum seatpost insertion depth: 290 mm.",
+      "scope": { "frame_model": "Tamarack AL", "model_year": 2026, "size": "XL" },
+      "topic": "seatpost",
+      "attribute": "seatpost_diameter",
+      "value": "31.6 mm",
+      "review": { "state": "reviewed", "valid_through": "2027-12-31" }
+    }
+  ],
+  "cases": [
+    {
+      "id": "bf-c01",
+      "question": "What BB does a 2025 Ridgeline in medium take - threaded or press fit?",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2025, "size": "M" },
+      "topic": "bottom_bracket",
+      "k": 3,
+      "as_of": "2026-03-03",
+      "covers": ["competing_eligible", "near_match_out_of_scope"]
+    },
+    {
+      "id": "bf-c02",
+      "question": "Customer has a large 2026 Tamarack AL, which seat post diameter should I order?",
+      "scope": { "frame_model": "Tamarack AL", "model_year": 2026, "size": "L" },
+      "topic": "seatpost",
+      "k": 2,
+      "as_of": "2026-05-19",
+      "covers": ["near_match_out_of_scope", "wrong_scope"]
+    },
+    {
+      "id": "bf-c03",
+      "question": "biggest rear rotor i can run on my corvid cx (2025, M)? want to go 160",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "brakes",
+      "k": 2,
+      "as_of": "2026-04-02",
+      "covers": ["conflicting_evidence", "competing_eligible"]
+    },
+    {
+      "id": "bf-c04",
+      "question": "What's the widest tyre that'll clear a medium 2025 Corvid CX frame?",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "tires",
+      "k": 2,
+      "as_of": "2026-09-15",
+      "covers": ["stale_evidence"]
+    },
+    {
+      "id": "bf-c05",
+      "question": "Need a headset for a 2026 Switchback 29 XL frame - what cups/standard?",
+      "scope": { "frame_model": "Switchback 29", "model_year": 2026, "size": "XL" },
+      "topic": "headset",
+      "k": 3,
+      "as_of": "2026-07-07",
+      "covers": ["fewer_than_k"]
+    },
+    {
+      "id": "bf-c06",
+      "question": "Bent the mech hanger on a 2025 Switchback 29 (large). Which hanger do I need?",
+      "scope": { "frame_model": "Switchback 29", "model_year": 2025, "size": "L" },
+      "topic": "derailleur_hanger",
+      "k": 2,
+      "as_of": "2026-06-12",
+      "covers": ["zero_eligible", "near_match_out_of_scope", "wrong_scope"]
+    },
+    {
+      "id": "bf-c07",
+      "question": "lost my rear thru axle - what size is it on a 2025 corvid cx medium?",
+      "scope": { "frame_model": "Corvid CX", "model_year": 2025, "size": "M" },
+      "topic": "axles",
+      "k": 2,
+      "as_of": "2026-02-27",
+      "covers": ["competing_eligible"]
+    },
+    {
+      "id": "bf-c08",
+      "question": "Does the 2026 Switchback 29 size L use a SRAM UDH or a proprietary hanger?",
+      "scope": { "frame_model": "Switchback 29", "model_year": 2026, "size": "L" },
+      "topic": "derailleur_hanger",
+      "k": 1,
+      "as_of": "2026-08-21",
+      "covers": ["near_match_out_of_scope"]
+    },
+    {
+      "id": "bf-c09",
+      "question": "Will a 2.8 fit in my 2025 Ridgeline (medium)? What's the max tire?",
+      "scope": { "frame_model": "Ridgeline", "model_year": 2025, "size": "M" },
+      "topic": "tires",
+      "k": 2,
+      "as_of": "2026-10-10",
+      "covers": ["fewer_than_k"]
+    },
+    {
+      "id": "bf-c10",
+      "question": "2026 Tamarack XL - flat mount or post mount brakes?",
+      "scope": { "frame_model": "Tamarack AL", "model_year": 2026, "size": "XL" },
+      "topic": "brakes",
+      "k": 2,
+      "as_of": "2026-11-03",
+      "covers": ["zero_eligible", "near_match_out_of_scope", "wrong_scope"]
+    }
+  ],
+  "labels": {
+    "bf-c01": {
+      "relevant": ["bf-p01", "bf-p02"],
+      "expected": { "decision": "answer", "value": "BSA 73 mm threaded" },
+      "note": "Tech manual and dealer chart agree on BSA 73 mm; chainline is a different attribute and the 2024 PF92 passage is the wrong year."
+    },
+    "bf-c02": {
+      "relevant": ["bf-p05"],
+      "expected": { "decision": "answer", "value": "31.6 mm" },
+      "note": "Size L passage gives 31.6 mm; the size S 30.9 mm passage is out of scope and the dropper-travel passage is a different attribute."
+    },
+    "bf-c03": {
+      "relevant": ["bf-p08", "bf-p09"],
+      "expected": { "decision": "hold", "hold_reason": "conflicting_evidence" },
+      "note": "The tech manual allows 160 mm but a reviewed service note limits size M to 140 mm."
+    },
+    "bf-c04": {
+      "relevant": [],
+      "expected": { "decision": "hold", "hold_reason": "stale_evidence" },
+      "note": "The only in-scope tire clearance passage expired 2026-06-30, before as_of 2026-09-15."
+    },
+    "bf-c05": {
+      "relevant": ["bf-p12"],
+      "expected": { "decision": "answer", "value": "ZS44/ZS56" },
+      "note": "One reviewed eligible passage (fewer than k=3); the IS42/IS52 pre-production spec is unreviewed."
+    },
+    "bf-c06": {
+      "relevant": [],
+      "expected": { "decision": "hold", "hold_reason": "no_eligible_evidence" },
+      "note": "The 2025 parts catalogue entry is unreviewed and the reviewed UDH passage is for the 2026 frame."
+    },
+    "bf-c07": {
+      "relevant": ["bf-p11"],
+      "expected": { "decision": "answer", "value": "12x142 mm thru-axle" },
+      "note": "Rear axle passage answers; the front axle passage competes on the same topic with a different attribute."
+    },
+    "bf-c08": {
+      "relevant": ["bf-p14"],
+      "expected": { "decision": "answer", "value": "SRAM UDH" },
+      "note": "The 2026 size L manual states SRAM UDH; the 2025 NF-DH07 catalogue entry is the wrong year and unreviewed."
+    },
+    "bf-c09": {
+      "relevant": ["bf-p17"],
+      "expected": { "decision": "answer", "value": "29 x 2.6 in" },
+      "note": "Reviewed tech manual gives 29 x 2.6 in; the 2.8 in marketing copy is unreviewed and not eligible."
+    },
+    "bf-c10": {
+      "relevant": [],
+      "expected": { "decision": "hold", "hold_reason": "no_eligible_evidence" },
+      "note": "The brake-mount passage is for size L only; the XL passage is about the seatpost, a different topic."
+    }
+  },
+  "policy": { "min_recall_gain": 0.05, "max_false_answer_increase": 0, "max_correct_hold_decrease": 0 }
+}
