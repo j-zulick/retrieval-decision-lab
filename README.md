@@ -81,14 +81,14 @@ All evidence is synthetic. These are the conclusions a product lead needs. **Kee
 | In-sample: `fixtures/inputs/`, 19 cases | recall 14/17, 5 false answers | 17/17, 1 false: adopt, but keep without its glossary | 17/17, 0 false: adopt |
 | Blind held-out: `heldout/`, 20 cases | 18/18, 0 false | 16/18, 2 false: **keep baseline** | 17/18, 0 false, same decisions as keyword: **keep baseline** |
 
-- **Held-out cases.** `heldout/` was written on 2026-12-05 by an author who had not seen the methods, the glossary, the fixtures or any results. It was frozen at commit `5823283` before any method ran. To run it: `node bin/rdl.mjs evaluate --input heldout/land-cruiser-heldout.json --input heldout/bicycle-fitment-heldout.json --out out-heldout`.
+- **Held-out cases.** `heldout/` was written on 2026-12-05 by a separate agent that, by its own report, read only `docs/FORMATS.md` (through Hold reasons) and the input schema; it was given the two dataset domains. It was frozen at commit `5823283` before any method ran. To run it: `node bin/rdl.mjs evaluate --input heldout/land-cruiser-heldout.json --input heldout/bicycle-fitment-heldout.json --out out-heldout`.
 - **Challenger.** Two of its held-out failures come from the 0.5 coverage floor. The floor can hide a conflicting passage, and it can drop the only eligible passage.
 - **DeepSearcher.**
   - Each run was a single local run: bge-m3 embeddings, qwen3:4b-instruct relevance check, Milvus Lite. Spend was $0.
   - Each recording is bound to its input digest at ranking time.
   - The recordings and logs are kept in the private review packet, not in this repo.
   - Its in-sample lead did not carry over. On the held-out set it adds a dependency (embedding model, vector store, an LLM call per case) for no change in decisions.
-- **Limits.** Both baselines are perfect on the held-out set, so it can only show that a candidate is no better there. It can't show whether a candidate would win on harder wording. The LLM relevance check is stochastic, and each DeepSearcher result is one run.
+- **Limits.** Both baselines are perfect on the held-out set, so it can only show that a candidate is no better there. It can't show whether a candidate would win on harder wording. The LLM relevance check is stochastic: the in-sample result was the same across 6 runs (fork `55374d8`; receipt digests differ only in run provenance), and the held-out result is one run.
 
 ## Reference
 
