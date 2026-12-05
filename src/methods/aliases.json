@@ -1,0 +1,15 @@
+{
+  "note": "Fixed domain glossary for the offline challenger. Written from general terminology, not from case labels. Each group maps every phrase to one concept token.",
+  "groups": [
+    { "concept": "ahc", "phrases": ["ahc", "active height control"] },
+    { "concept": "kdss", "phrases": ["kdss", "kinetic dynamic suspension system", "kinetic dynamic suspension"] },
+    { "concept": "rear_locker", "phrases": ["rear locker", "rear locking differential", "rear differential lock", "rear diff lock", "rear e-locker"] },
+    { "concept": "center_locker", "phrases": ["center locker", "center differential lock", "center diff lock", "locking center differential"] },
+    { "concept": "tow_rating", "phrases": ["tow rating", "towing capacity", "maximum towing", "max tow", "towing rating"] },
+    { "concept": "thru_axle", "phrases": ["thru-axle", "thru axle", "through axle", "ta"] },
+    { "concept": "bottom_bracket", "phrases": ["bottom bracket", "bb", "bb shell"] },
+    { "concept": "seatpost", "phrases": ["seatpost", "seat post", "seat-post"] },
+    { "concept": "rotor", "phrases": ["rotor", "disc", "brake disc"] },
+    { "concept": "tire", "phrases": ["tire", "tyre"] }
+  ]
+}

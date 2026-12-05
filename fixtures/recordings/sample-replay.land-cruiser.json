@@ -1,0 +1,31 @@
+{
+  "format": "retrieval-decision-lab/adapter-recording@1",
+  "adapter": {
+    "id": "sample-replay",
+    "version": "0.0.0-synthetic",
+    "recorded_at": "2026-12-04",
+    "synthetic": true,
+    "provenance": "Hand-written synthetic recording for tests. Not DeepSearcher output. Exercises an out-of-scope top result, an unknown passage id, a duplicate id, an unavailable case and omitted cases."
+  },
+  "input": { "dataset_id": "land-cruiser-synthetic", "sha256": "00793bfae4b1871651e11de3c55feb98dff8b40e012c5d489f1c387ad0d34f32" },
+  "cases": [
+    { "case_id": "lc-rear-locker-2010-us", "status": "ok", "ranked": [
+      { "passage_id": "lc-005", "score": 0.97, "explanation": "near match: Gulf-market rear differential lock" },
+      { "passage_id": "lc-999", "score": 0.95 },
+      { "passage_id": "lc-004", "score": 0.91 },
+      { "passage_id": "lc-004", "score": 0.90 },
+      { "passage_id": "lc-001", "score": 0.40 }
+    ] },
+    { "case_id": "lc-transfer-2010-us", "status": "unavailable", "error": "synthetic upstream timeout" },
+    { "case_id": "lc-ahc-2008-us", "status": "ok", "ranked": [
+      { "passage_id": "lc-009", "score": 0.93 },
+      { "passage_id": "lc-008", "score": 0.88 }
+    ] },
+    { "case_id": "lc-fuel-2016-us", "status": "ok", "ranked": [
+      { "passage_id": "lc-013" }, { "passage_id": "lc-014" }, { "passage_id": "lc-015" }
+    ] },
+    { "case_id": "lc-rear-brakes-2006-us", "status": "ok", "ranked": [
+      { "passage_id": "lc-016" }, { "passage_id": "lc-017" }
+    ] }
+  ]
+}

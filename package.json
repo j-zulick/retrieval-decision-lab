@@ -1,0 +1,14 @@
+{
+  "name": "retrieval-decision-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keyless offline lab that decides whether another retrieval method earns its dependency over exact and keyword baselines.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "bin": { "rdl": "bin/rdl.mjs" },
+  "scripts": {
+    "test": "node --test test/",
+    "evaluate": "node bin/rdl.mjs evaluate"
+  }
+}

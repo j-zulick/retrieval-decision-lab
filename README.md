@@ -1,0 +1,81 @@
+# retrieval-decision-lab
+
+A keyless, offline Node 22+ lab for a product lead deciding whether another retrieval method earns its dependency. It runs an **exact** baseline, a **keyword** baseline, one explainable offline **challenger**, and any number of **recorded adapters** (for example DeepSearcher output captured elsewhere). All of them run on the same frozen inputs and labels. The output is a deterministic decision receipt plus a readable report. Keeping the baseline is a valid result.
+
+**All evidence shipped here is synthetic.** The Land Cruiser cases are original statements written for this lab, not verified Toyota specifications. The bicycle dataset is a fictional brand (Northfork Cycles). Every report states this.
+
+## Run
+
+```bash
+npm test
+npm run evaluate --silent
+```
+
+There are no dependencies, no network and no keys. `npm run evaluate` reads `fixtures/inputs/*.json` and any `recordings/*.json`. It writes `out/decision-receipt.json` and `out/decision-report.md` and prints a summary. It exits 0 when no wrong-scope passage reached a final answer, 1 when one did, and 2 on invalid input.
+
+```bash
+node bin/rdl.mjs evaluate --input FILE --recording FILE --expect-adapter deepsearcher --out DIR
+node bin/rdl.mjs validate FILE      # input, recording or receipt
+node bin/rdl.mjs digest FILE        # canonical sha256 a recording must bind to
+node bin/rdl.mjs report RECEIPT
+```
+
+## How a decision is made
+
+1. **Eligibility is decided first and independently of ranking.** It checks the exact scope fields, the topic, the review state and that the review has not expired as of the case date. No score or rank is involved.
+2. Each method ranks the corpus. It sees the question, structured scope, topic and k, and each passage's title, text, scope and topic. It never sees the answer value, the attribute or the labels.
+3. The same gate removes ineligible passages from every method's list, and the first k remain.
+4. The decision step either answers with the top passage's value or holds:
+   - `adapter_unavailable` if the method is unavailable
+   - `no_eligible_evidence` if nothing eligible remains
+   - `stale_evidence` if the method's only in-scope evidence had expired
+   - `conflicting_evidence` if selected passages disagree on the same attribute
+
+The receipt reports, per method:
+
+- eligible recall, with its denominator
+- final wrong-scope selections (must be 0)
+- near matches the method ranked inside k before the gate
+- false answers, correct answers, correct holds and missed answers
+- fewer-than-k cases and unavailable cases
+
+It also lists every case where a candidate's outcome differs from the baseline's.
+
+The full contract is in [docs/FORMATS.md](docs/FORMATS.md).
+
+## Methods
+
+| Method | What it does |
+| --- | --- |
+| `exact` | Passages whose scope fields and topic equal the request, in corpus order. Ignores the question text. |
+| `keyword` | Count of distinct question words in title+text, ties by id. Same semantics as the Vehicle RAG keyword baseline. |
+| `challenger` | BM25 over title+text with a fixed alias glossary (`src/methods/aliases.json`), plural folding, a scope-agreement feature and a 0.5 query-coverage floor. Each result's explanation lists per-term contributions, scope agreement, coverage and missing terms. |
+| recorded adapter | Replays `adapter-recording@1` output bound to the input's canonical sha256. A missing, invalid or mismatched recording makes that adapter unavailable; the run still completes. |
+
+## Adding DeepSearcher (or any retriever)
+
+1. Get the input digest: `node bin/rdl.mjs digest fixtures/inputs/land-cruiser.json`.
+2. In a separate session, run the retriever over each case's question and the passages. Write one `adapter-recording@1` file per dataset, with `adapter.id` set to `deepsearcher`.
+3. Put the files in `recordings/`.
+4. Run `npm run evaluate --silent`.
+
+No fork or provider call happens inside this lab.
+
+## Fixture limits
+
+- **Small and synthetic.** There are 2 datasets, 19 cases and 42 passages, with 17 labelled relevant passages in the recall denominator. Treat the numbers as behaviour on constructed cases, not as estimates for a real catalog. One changed case moves recall by about 0.06.
+- **Shared author.** The same author wrote the cases, the labels and the challenger's alias glossary. The challenger's advantage on alias cases (AHC, BB shell, thru-axle, tires) is therefore an upper bound. A glossary written independently of the cases, or a held-out case set, is needed before trusting the gap.
+- **Two challenger bugs fixed after the first evaluation.** Both were in token handling: plural folding ran after alias matching, and stopwords were then checked after folding. They were fixed once, generally, and no labels or thresholds changed. Both are recorded in CHANGELOG.md.
+- **Exact baseline uses corpus order.** Its false answers on competing-passage cases reflect the order passages are listed in, by design (spec-sheet order). The keyword baseline breaks ties by passage id.
+- **One known challenger miss.** `lc-rear-brakes-2006-us`: the only rear-brake passage has expired, and the challenger answers with the eligible front-rotor passage. Every method makes this false answer. The stale hold works only when nothing else eligible clears the coverage floor.
+- **Answer composition is simple.** The answer is the top selected passage's value. Conflict is checked only against that passage's attribute. There is no multi-passage synthesis.
+- **Holds from an unavailable adapter count as correct holds when a hold was expected.** That is why any unavailable case makes a candidate `insufficient_evidence`.
+- **No live data.** No DeepSearcher recording exists yet, so the default run reports `deepsearcher` as unavailable (`insufficient_evidence`). `fixtures/recordings/sample-replay.land-cruiser.json` is a hand-written synthetic recording used only by tests.
+
+## Reference
+
+Vehicle RAG (`j-zulick/vehicle-rag-chatbot`, local tree `toyots-land-cruiser-rag-chatbot`) was read only as a design reference: its scoped exclusion reasons and keyword ranking. No code or passage text was copied, and its tree was not modified. Its existing exact and keyword baselines already passed their labelled replay. These cases are new: several eligible passages compete, and a plausible near match falls outside scope.
+
+## Status
+
+Private local candidate v0.1.0 under the December 4 private-only hold. There is no remote, push, release or deployment.

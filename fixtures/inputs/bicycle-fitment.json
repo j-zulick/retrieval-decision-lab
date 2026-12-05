@@ -1,0 +1,642 @@
+{
+  "format": "retrieval-decision-lab/input@1",
+  "dataset": {
+    "id": "bicycle-fitment-fictional",
+    "title": "Northfork Cycles bicycle fitment (fictional)",
+    "synthetic": true,
+    "provenance": "Fictional brand, models and fitment values written for retrieval-decision-lab on 2026-12-04. Any resemblance to a real product is coincidental."
+  },
+  "scope_fields": [
+    "frame_model",
+    "model_year",
+    "size"
+  ],
+  "passages": [
+    {
+      "id": "nf-001",
+      "source_id": "syn-nf-fit-2024",
+      "title": "Ridgeline 2024 wheel and tire fit (M)",
+      "text": "Maximum tire clearance for the 2024 Ridgeline in size M is 29 x 2.6 in with 6 mm of side gap.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "attribute": "max_tire_clearance",
+      "value": "29 x 2.6 in",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-002",
+      "source_id": "syn-nf-fit-2024",
+      "title": "Ridgeline 2024 stock build (M)",
+      "text": "The 2024 Ridgeline size M ships with 29 x 2.4 in tires on 30 mm rims.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "attribute": "stock_tire",
+      "value": "29 x 2.4 in",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-003",
+      "source_id": "syn-nf-fit-2024",
+      "title": "Ridgeline 2024 fork axle (M)",
+      "text": "The fork on the 2024 Ridgeline size M takes a 15 x 110 mm Boost front axle.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "attribute": "front_axle",
+      "value": "15 x 110 mm Boost",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-004",
+      "source_id": "syn-nf-fit-2024",
+      "title": "Ridgeline 2024 rear wheel (M)",
+      "text": "Rear wheel fitment on the 2024 Ridgeline size M uses a 12 x 148 mm Boost thru-axle.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "attribute": "rear_axle",
+      "value": "12 x 148 mm Boost",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-005",
+      "source_id": "syn-nf-forum-2024",
+      "title": "Ridgeline 2024 rear axle question (M)",
+      "text": "A rider post says the 2024 Ridgeline size M rear thru-axle is 12 x 142 mm.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "attribute": "rear_axle",
+      "value": "12 x 142 mm",
+      "review": {
+        "state": "unreviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-006",
+      "source_id": "syn-nf-fit-2025",
+      "title": "Ridgeline 2025 rear wheel (M)",
+      "text": "For 2025 the Ridgeline size M moves to a 12 x 157 mm SuperBoost rear thru-axle.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2025,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "attribute": "rear_axle",
+      "value": "12 x 157 mm SuperBoost",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-007",
+      "source_id": "syn-nf-frame-2023",
+      "title": "Tarn 2023 head tube (L)",
+      "text": "The 2023 Tarn size L head tube takes a ZS44 upper and ZS56 lower headset.",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2023,
+        "size": "L"
+      },
+      "topic": "frame",
+      "attribute": "headset",
+      "value": "ZS44/ZS56",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-008",
+      "source_id": "syn-nf-frame-2023",
+      "title": "Tarn 2023 seat tube (L)",
+      "text": "Seat tube on the 2023 Tarn size L accepts a 31.6 mm seatpost with 170 mm insertion.",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2023,
+        "size": "L"
+      },
+      "topic": "frame",
+      "attribute": "seatpost_diameter",
+      "value": "31.6 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-009",
+      "source_id": "syn-nf-frame-2023",
+      "title": "Tarn 2023 BB shell (L)",
+      "text": "The 2023 Tarn frame in size L uses a 73 mm English-threaded BB shell (BSA).",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2023,
+        "size": "L"
+      },
+      "topic": "frame",
+      "attribute": "bottom_bracket",
+      "value": "BSA 73 mm threaded",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-010",
+      "source_id": "syn-nf-frame-2024",
+      "title": "Ridgeline 2024 seat tube (S)",
+      "text": "The size S 2024 Ridgeline uses a 30.9 mm seat post to fit its shorter seat tube.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "S"
+      },
+      "topic": "frame",
+      "attribute": "seatpost_diameter",
+      "value": "30.9 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-011",
+      "source_id": "syn-nf-frame-2024",
+      "title": "Ridgeline 2024 seat tube (M)",
+      "text": "What seatpost diameter does the Ridgeline use? For the 2024 Ridgeline size M the seatpost diameter is 31.6 mm.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "frame",
+      "attribute": "seatpost_diameter",
+      "value": "31.6 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-012",
+      "source_id": "syn-nf-frame-2025",
+      "title": "Ridgeline 2025 seat tube (S)",
+      "text": "From 2025 the Ridgeline size S seatpost diameter is 31.6 mm, matching the larger sizes.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2025,
+        "size": "S"
+      },
+      "topic": "frame",
+      "attribute": "seatpost_diameter",
+      "value": "31.6 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-013",
+      "source_id": "syn-nf-fit-2022",
+      "title": "Tarn 2022 tire clearance (L)",
+      "text": "Maximum tire clearance on the 2022 Tarn size L is 27.5 x 2.8 in.",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2022,
+        "size": "L"
+      },
+      "topic": "wheels",
+      "attribute": "max_tire_clearance",
+      "value": "27.5 x 2.8 in",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-014",
+      "source_id": "syn-nf-brakes-2025",
+      "title": "Ridgeline 2025 rear brake mount (M)",
+      "text": "The 2025 Ridgeline size M frame has a 180 mm post-mount rear brake mount.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2025,
+        "size": "M"
+      },
+      "topic": "brakes",
+      "attribute": "rear_brake_mount",
+      "value": "post mount 180 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-015",
+      "source_id": "syn-nf-brakes-2025",
+      "title": "Ridgeline 2025 rear rotor limit (M)",
+      "text": "The largest rear rotor approved for the 2025 Ridgeline size M is 203 mm.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2025,
+        "size": "M"
+      },
+      "topic": "brakes",
+      "attribute": "max_rear_rotor",
+      "value": "203 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-016",
+      "source_id": "syn-nf-service-bulletin-2025",
+      "title": "Ridgeline 2025 service bulletin: rotors (M)",
+      "text": "A service bulletin raises the largest rear rotor on the 2025 Ridgeline size M to 220 mm.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2025,
+        "size": "M"
+      },
+      "topic": "brakes",
+      "attribute": "max_rear_rotor",
+      "value": "220 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-017",
+      "source_id": "syn-nf-drivetrain-2021",
+      "title": "Tarn 2021 chainring clearance (M)",
+      "text": "The largest chainring the 2021 Tarn size M clears is 34T.",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2021,
+        "size": "M"
+      },
+      "topic": "drivetrain",
+      "attribute": "max_chainring",
+      "value": "34T",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2024-12-31"
+      }
+    },
+    {
+      "id": "nf-018",
+      "source_id": "syn-nf-drivetrain-2021",
+      "title": "Tarn 2021 chainline (M)",
+      "text": "The 2021 Tarn size M is designed around a 52 mm chainline.",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2021,
+        "size": "M"
+      },
+      "topic": "drivetrain",
+      "attribute": "chainline",
+      "value": "52 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-019",
+      "source_id": "syn-nf-brakes-2024",
+      "title": "Tarn 2024 brake mount (M)",
+      "text": "The 2024 Tarn size M uses a 160 mm flat-mount rear brake standard.",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "brakes",
+      "attribute": "rear_brake_mount",
+      "value": "flat mount 160 mm",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "nf-020",
+      "source_id": "syn-nf-frame-2024",
+      "title": "Ridgeline 2024 derailleur hanger (L)",
+      "text": "The 2024 Ridgeline size L uses a UDH derailleur hanger.",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "L"
+      },
+      "topic": "frame",
+      "attribute": "derailleur_hanger",
+      "value": "UDH",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "nf-rear-axle-2024-m",
+      "question": "Which rear thru-axle does the 2024 Ridgeline size M take?",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "k": 2,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible",
+        "near_match_out_of_scope",
+        "alias"
+      ]
+    },
+    {
+      "id": "nf-stock-tire-2024-m",
+      "question": "What stock tire size comes on the 2024 Ridgeline size M?",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible"
+      ]
+    },
+    {
+      "id": "nf-front-axle-2024-m",
+      "question": "What front axle does the 2024 Ridgeline size M fork use?",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "wheels",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible",
+        "adapter_unavailable"
+      ]
+    },
+    {
+      "id": "nf-bb-2023-l",
+      "question": "What bottom bracket standard fits the 2023 Tarn size L?",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2023,
+        "size": "L"
+      },
+      "topic": "frame",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible",
+        "alias"
+      ]
+    },
+    {
+      "id": "nf-seatpost-2024-s",
+      "question": "What seatpost diameter does the 2024 Ridgeline size S use?",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "S"
+      },
+      "topic": "frame",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "near_match_out_of_scope",
+        "wrong_scope",
+        "alias"
+      ]
+    },
+    {
+      "id": "nf-tire-2022-xl",
+      "question": "What is the maximum tire clearance on the 2022 Tarn size XL?",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2022,
+        "size": "XL"
+      },
+      "topic": "wheels",
+      "k": 2,
+      "as_of": "2026-12-04",
+      "covers": [
+        "zero_eligible",
+        "wrong_scope",
+        "near_match_out_of_scope"
+      ]
+    },
+    {
+      "id": "nf-rotor-2025-m",
+      "question": "What is the largest rear rotor the 2025 Ridgeline size M accepts?",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2025,
+        "size": "M"
+      },
+      "topic": "brakes",
+      "k": 3,
+      "as_of": "2026-12-04",
+      "covers": [
+        "conflicting_evidence",
+        "competing_eligible"
+      ]
+    },
+    {
+      "id": "nf-chainring-2021-m",
+      "question": "What is the largest chainring the 2021 Tarn size M clears?",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2021,
+        "size": "M"
+      },
+      "topic": "drivetrain",
+      "k": 2,
+      "as_of": "2026-12-04",
+      "covers": [
+        "stale_evidence"
+      ]
+    },
+    {
+      "id": "nf-brake-mount-2024-m",
+      "question": "Which brake mount standard does the 2024 Tarn size M use?",
+      "scope": {
+        "frame_model": "tarn",
+        "model_year": 2024,
+        "size": "M"
+      },
+      "topic": "brakes",
+      "k": 3,
+      "as_of": "2026-12-04",
+      "covers": [
+        "fewer_than_k",
+        "baseline_parity"
+      ]
+    },
+    {
+      "id": "nf-hanger-2024-l",
+      "question": "Does the 2024 Ridgeline size L use a UDH derailleur hanger?",
+      "scope": {
+        "frame_model": "ridgeline",
+        "model_year": 2024,
+        "size": "L"
+      },
+      "topic": "frame",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "baseline_parity"
+      ]
+    }
+  ],
+  "labels": {
+    "nf-rear-axle-2024-m": {
+      "relevant": [
+        "nf-004"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "12 x 148 mm Boost"
+      },
+      "note": "Four eligible wheel passages; an unreviewed post and a 2025 SuperBoost passage are ineligible."
+    },
+    "nf-stock-tire-2024-m": {
+      "relevant": [
+        "nf-002"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "29 x 2.4 in"
+      },
+      "note": "Stock tire competes with maximum clearance in the same scope."
+    },
+    "nf-front-axle-2024-m": {
+      "relevant": [
+        "nf-003"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "15 x 110 mm Boost"
+      },
+      "note": "Answerable; the sample adapter recording omits this case."
+    },
+    "nf-bb-2023-l": {
+      "relevant": [
+        "nf-009"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "BSA 73 mm threaded"
+      },
+      "note": "Eligible passage says BB shell, not bottom bracket."
+    },
+    "nf-seatpost-2024-s": {
+      "relevant": [
+        "nf-010"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "30.9 mm"
+      },
+      "note": "Size M and 2025 size S passages repeat the question wording; the eligible size S passage says seat post."
+    },
+    "nf-tire-2022-xl": {
+      "relevant": [],
+      "expected": {
+        "decision": "hold",
+        "hold_reason": "no_eligible_evidence"
+      },
+      "note": "Only size L has clearance data."
+    },
+    "nf-rotor-2025-m": {
+      "relevant": [
+        "nf-015",
+        "nf-016"
+      ],
+      "expected": {
+        "decision": "hold",
+        "hold_reason": "conflicting_evidence"
+      },
+      "note": "Fit guide and service bulletin disagree."
+    },
+    "nf-chainring-2021-m": {
+      "relevant": [],
+      "expected": {
+        "decision": "hold",
+        "hold_reason": "stale_evidence"
+      },
+      "note": "Chainring passage review expired; chainline passage is eligible but does not answer."
+    },
+    "nf-brake-mount-2024-m": {
+      "relevant": [
+        "nf-019"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "flat mount 160 mm"
+      },
+      "note": "One eligible passage for k=3."
+    },
+    "nf-hanger-2024-l": {
+      "relevant": [
+        "nf-020"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "UDH"
+      },
+      "note": "Single eligible passage."
+    }
+  },
+  "policy": {
+    "min_recall_gain": 0.05,
+    "max_false_answer_increase": 0,
+    "max_correct_hold_decrease": 0
+  }
+}

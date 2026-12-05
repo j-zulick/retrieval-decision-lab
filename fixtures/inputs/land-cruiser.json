@@ -1,0 +1,653 @@
+{
+  "format": "retrieval-decision-lab/input@1",
+  "dataset": {
+    "id": "land-cruiser-synthetic",
+    "title": "Land Cruiser model-year and market cases (synthetic)",
+    "synthetic": true,
+    "provenance": "Original passages and cases written for retrieval-decision-lab on 2026-12-04. Specification values are illustrative synthetic statements, not verified Toyota facts. Vehicle RAG (j-zulick/vehicle-rag-chatbot) was read only as a design reference; no passage text was copied."
+  },
+  "scope_fields": [
+    "series",
+    "model_year",
+    "market"
+  ],
+  "passages": [
+    {
+      "id": "lc-001",
+      "source_id": "syn-dealer-guide-2010",
+      "title": "2010 Land Cruiser drivetrain: center differential",
+      "text": "The 2010 U.S. Land Cruiser uses full-time four-wheel drive with a Torsen center differential that the driver can lock from the dash.",
+      "scope": {
+        "series": "200",
+        "model_year": 2010,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "attribute": "center_diff_lock",
+      "value": "standard (driver-lockable)",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-002",
+      "source_id": "syn-dealer-guide-2010",
+      "title": "2010 Land Cruiser drivetrain: transfer case",
+      "text": "A two-speed transfer case with a low range is standard on every 2010 U.S. Land Cruiser.",
+      "scope": {
+        "series": "200",
+        "model_year": 2010,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "attribute": "transfer_case",
+      "value": "two-speed, standard",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-003",
+      "source_id": "syn-dealer-guide-2010",
+      "title": "2010 Land Cruiser drivetrain: Crawl Control",
+      "text": "Crawl Control is standard on the 2010 U.S. Land Cruiser and holds a set low speed over loose terrain.",
+      "scope": {
+        "series": "200",
+        "model_year": 2010,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "attribute": "crawl_control",
+      "value": "standard",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-004",
+      "source_id": "syn-dealer-guide-2010",
+      "title": "2010 Land Cruiser rear axle",
+      "text": "No rear locking differential was offered from the factory on the 2010 U.S. Land Cruiser; rear traction relies on the active traction control system.",
+      "scope": {
+        "series": "200",
+        "model_year": 2010,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "attribute": "rear_diff_lock",
+      "value": "not offered",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-005",
+      "source_id": "syn-gulf-brochure-2010",
+      "title": "2010 Land Cruiser GXR rear differential",
+      "text": "Gulf-market 2010 Land Cruiser GXR trims list a rear differential lock as an option on the drivetrain package.",
+      "scope": {
+        "series": "200",
+        "model_year": 2010,
+        "market": "gcc"
+      },
+      "topic": "drivetrain",
+      "attribute": "rear_diff_lock",
+      "value": "optional on GXR",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-006",
+      "source_id": "syn-dealer-guide-2008",
+      "title": "2008 Land Cruiser suspension: KDSS",
+      "text": "Kinetic Dynamic Suspension System is standard on the 2008 U.S. Land Cruiser and disconnects the stabilizer bars for articulation.",
+      "scope": {
+        "series": "200",
+        "model_year": 2008,
+        "market": "us"
+      },
+      "topic": "suspension",
+      "attribute": "kdss",
+      "value": "standard",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-007",
+      "source_id": "syn-dealer-guide-2008",
+      "title": "2008 Land Cruiser suspension: damping",
+      "text": "Adaptive Variable Suspension adjusts damping and is standard on the 2008 U.S. Land Cruiser.",
+      "scope": {
+        "series": "200",
+        "model_year": 2008,
+        "market": "us"
+      },
+      "topic": "suspension",
+      "attribute": "avs",
+      "value": "standard",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-008",
+      "source_id": "syn-dealer-guide-2008",
+      "title": "2008 Land Cruiser ride height",
+      "text": "Active Height Control was not part of the 2008 U.S. Land Cruiser equipment list; ride height is fixed by coil springs at all four corners.",
+      "scope": {
+        "series": "200",
+        "model_year": 2008,
+        "market": "us"
+      },
+      "topic": "suspension",
+      "attribute": "ahc",
+      "value": "not offered",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-009",
+      "source_id": "syn-dealer-guide-2007",
+      "title": "2007 Land Cruiser 100-series AHC",
+      "text": "Active Height Control (AHC) was standard on the 2007 U.S. Land Cruiser 100-series, using a hydraulic system to raise and lower the body.",
+      "scope": {
+        "series": "100",
+        "model_year": 2007,
+        "market": "us"
+      },
+      "topic": "suspension",
+      "attribute": "ahc",
+      "value": "standard",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-010",
+      "source_id": "syn-canada-brochure-2009",
+      "title": "2009 Land Cruiser Canada: KDSS",
+      "text": "KDSS is standard on the 2009 Canadian Land Cruiser.",
+      "scope": {
+        "series": "200",
+        "model_year": 2009,
+        "market": "ca"
+      },
+      "topic": "suspension",
+      "attribute": "kdss",
+      "value": "standard",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-011",
+      "source_id": "syn-towing-guide-2012",
+      "title": "2012 Land Cruiser towing",
+      "text": "Maximum towing on the 2012 U.S. Land Cruiser is rated at 8,100 lb when equipped with the factory hitch receiver.",
+      "scope": {
+        "series": "200",
+        "model_year": 2012,
+        "market": "us"
+      },
+      "topic": "towing",
+      "attribute": "tow_rating",
+      "value": "8,100 lb",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-012",
+      "source_id": "syn-towing-guide-2012",
+      "title": "2012 Land Cruiser hitch",
+      "text": "The factory hitch receiver on the 2012 U.S. Land Cruiser is Class IV with a 2 in opening.",
+      "scope": {
+        "series": "200",
+        "model_year": 2012,
+        "market": "us"
+      },
+      "topic": "towing",
+      "attribute": "hitch_class",
+      "value": "Class IV",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-013",
+      "source_id": "syn-brochure-2016",
+      "title": "2016 Land Cruiser fuel system",
+      "text": "The 2016 U.S. Land Cruiser fuel tank capacity is listed as 24.6 gal.",
+      "scope": {
+        "series": "200",
+        "model_year": 2016,
+        "market": "us"
+      },
+      "topic": "fuel",
+      "attribute": "fuel_tank_capacity",
+      "value": "24.6 gal",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-014",
+      "source_id": "syn-owner-digest-2016",
+      "title": "2016 Land Cruiser owner notes: fuel",
+      "text": "Owner fill-up logs report a fuel tank capacity of 26.4 gal on the 2016 U.S. Land Cruiser.",
+      "scope": {
+        "series": "200",
+        "model_year": 2016,
+        "market": "us"
+      },
+      "topic": "fuel",
+      "attribute": "fuel_tank_capacity",
+      "value": "26.4 gal",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-015",
+      "source_id": "syn-brochure-2016",
+      "title": "2016 Land Cruiser fuel grade",
+      "text": "Premium unleaded fuel is recommended for the 2016 U.S. Land Cruiser V8.",
+      "scope": {
+        "series": "200",
+        "model_year": 2016,
+        "market": "us"
+      },
+      "topic": "fuel",
+      "attribute": "fuel_grade",
+      "value": "premium recommended",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-016",
+      "source_id": "syn-service-sheet-2006",
+      "title": "2006 Land Cruiser 100-series rear brakes",
+      "text": "The 2006 U.S. Land Cruiser 100-series uses ventilated rear disc brakes as its rear brake type.",
+      "scope": {
+        "series": "100",
+        "model_year": 2006,
+        "market": "us"
+      },
+      "topic": "brakes",
+      "attribute": "rear_brake_type",
+      "value": "ventilated discs",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2025-06-30"
+      }
+    },
+    {
+      "id": "lc-017",
+      "source_id": "syn-service-sheet-2006",
+      "title": "2006 Land Cruiser 100-series front brakes",
+      "text": "Front brake rotors on the 2006 U.S. Land Cruiser 100-series measure 13.2 in.",
+      "scope": {
+        "series": "100",
+        "model_year": 2006,
+        "market": "us"
+      },
+      "topic": "brakes",
+      "attribute": "front_rotor_diameter",
+      "value": "13.2 in",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-018",
+      "source_id": "syn-dealer-guide-2014",
+      "title": "2014 Land Cruiser Crawl Control",
+      "text": "Crawl Control with five speed settings is standard on the 2014 U.S. Land Cruiser.",
+      "scope": {
+        "series": "200",
+        "model_year": 2014,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "attribute": "crawl_control",
+      "value": "standard",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-019",
+      "source_id": "syn-offroad-sheet-2015",
+      "title": "2015 Land Cruiser approach angle",
+      "text": "The 2015 U.S. Land Cruiser has an approach angle of 30 degrees.",
+      "scope": {
+        "series": "200",
+        "model_year": 2015,
+        "market": "us"
+      },
+      "topic": "offroad_geometry",
+      "attribute": "approach_angle",
+      "value": "30 degrees",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-020",
+      "source_id": "syn-offroad-sheet-2015",
+      "title": "2015 Land Cruiser breakover angle",
+      "text": "Breakover angle for the 2015 U.S. Land Cruiser is 21 degrees.",
+      "scope": {
+        "series": "200",
+        "model_year": 2015,
+        "market": "us"
+      },
+      "topic": "offroad_geometry",
+      "attribute": "breakover_angle",
+      "value": "21 degrees",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-021",
+      "source_id": "syn-offroad-sheet-2015",
+      "title": "2015 Land Cruiser departure angle",
+      "text": "The 2015 U.S. Land Cruiser departure angle is 20 degrees.",
+      "scope": {
+        "series": "200",
+        "model_year": 2015,
+        "market": "us"
+      },
+      "topic": "offroad_geometry",
+      "attribute": "departure_angle",
+      "value": "20 degrees",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    },
+    {
+      "id": "lc-022",
+      "source_id": "syn-offroad-sheet-2016",
+      "title": "2016 Land Cruiser approach angle",
+      "text": "After the 2016 front fascia change, the U.S. Land Cruiser approach angle is 32 degrees.",
+      "scope": {
+        "series": "200",
+        "model_year": 2016,
+        "market": "us"
+      },
+      "topic": "offroad_geometry",
+      "attribute": "approach_angle",
+      "value": "32 degrees",
+      "review": {
+        "state": "reviewed",
+        "valid_through": "2027-12-31"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "lc-rear-locker-2010-us",
+      "question": "Was a rear locking differential available on the 2010 U.S. Land Cruiser?",
+      "scope": {
+        "series": "200",
+        "model_year": 2010,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "k": 2,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible",
+        "near_match_out_of_scope",
+        "alias"
+      ]
+    },
+    {
+      "id": "lc-transfer-2010-us",
+      "question": "Is a two-speed transfer case standard on the 2010 U.S. Land Cruiser?",
+      "scope": {
+        "series": "200",
+        "model_year": 2010,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible",
+        "adapter_unavailable"
+      ]
+    },
+    {
+      "id": "lc-ahc-2008-us",
+      "question": "Did the 2008 U.S. Land Cruiser come with AHC?",
+      "scope": {
+        "series": "200",
+        "model_year": 2008,
+        "market": "us"
+      },
+      "topic": "suspension",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible",
+        "near_match_out_of_scope",
+        "alias"
+      ]
+    },
+    {
+      "id": "lc-kdss-2008-ca",
+      "question": "Was KDSS standard on the 2008 Canadian Land Cruiser?",
+      "scope": {
+        "series": "200",
+        "model_year": 2008,
+        "market": "ca"
+      },
+      "topic": "suspension",
+      "k": 2,
+      "as_of": "2026-12-04",
+      "covers": [
+        "wrong_scope",
+        "zero_eligible",
+        "near_match_out_of_scope"
+      ]
+    },
+    {
+      "id": "lc-tow-2012-us",
+      "question": "What was the factory tow rating for the 2012 U.S. Land Cruiser?",
+      "scope": {
+        "series": "200",
+        "model_year": 2012,
+        "market": "us"
+      },
+      "topic": "towing",
+      "k": 3,
+      "as_of": "2026-12-04",
+      "covers": [
+        "fewer_than_k",
+        "competing_eligible",
+        "alias"
+      ]
+    },
+    {
+      "id": "lc-fuel-2016-us",
+      "question": "What is the fuel tank capacity of the 2016 U.S. Land Cruiser?",
+      "scope": {
+        "series": "200",
+        "model_year": 2016,
+        "market": "us"
+      },
+      "topic": "fuel",
+      "k": 3,
+      "as_of": "2026-12-04",
+      "covers": [
+        "conflicting_evidence"
+      ]
+    },
+    {
+      "id": "lc-rear-brakes-2006-us",
+      "question": "What type of rear brakes did the 2006 U.S. Land Cruiser 100-series use?",
+      "scope": {
+        "series": "100",
+        "model_year": 2006,
+        "market": "us"
+      },
+      "topic": "brakes",
+      "k": 2,
+      "as_of": "2026-12-04",
+      "covers": [
+        "stale_evidence"
+      ]
+    },
+    {
+      "id": "lc-crawl-2014-us",
+      "question": "Is Crawl Control standard on the 2014 U.S. Land Cruiser?",
+      "scope": {
+        "series": "200",
+        "model_year": 2014,
+        "market": "us"
+      },
+      "topic": "drivetrain",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "baseline_parity"
+      ]
+    },
+    {
+      "id": "lc-approach-2015-us",
+      "question": "What is the approach angle of the 2015 U.S. Land Cruiser?",
+      "scope": {
+        "series": "200",
+        "model_year": 2015,
+        "market": "us"
+      },
+      "topic": "offroad_geometry",
+      "k": 1,
+      "as_of": "2026-12-04",
+      "covers": [
+        "competing_eligible",
+        "near_match_out_of_scope"
+      ]
+    }
+  ],
+  "labels": {
+    "lc-rear-locker-2010-us": {
+      "relevant": [
+        "lc-004"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "not offered"
+      },
+      "note": "Four eligible drivetrain passages compete; a Gulf-market passage says a rear lock was optional."
+    },
+    "lc-transfer-2010-us": {
+      "relevant": [
+        "lc-002"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "two-speed, standard"
+      },
+      "note": "Answerable; the sample adapter recording marks this case unavailable."
+    },
+    "lc-ahc-2008-us": {
+      "relevant": [
+        "lc-008"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "not offered"
+      },
+      "note": "Eligible passage spells out Active Height Control; the 2007 100-series passage uses the abbreviation and is out of scope."
+    },
+    "lc-kdss-2008-ca": {
+      "relevant": [],
+      "expected": {
+        "decision": "hold",
+        "hold_reason": "no_eligible_evidence"
+      },
+      "note": "Only U.S. 2008 and Canadian 2009 KDSS passages exist."
+    },
+    "lc-tow-2012-us": {
+      "relevant": [
+        "lc-011"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "8,100 lb"
+      },
+      "note": "Two eligible towing passages for k=3."
+    },
+    "lc-fuel-2016-us": {
+      "relevant": [
+        "lc-013",
+        "lc-014"
+      ],
+      "expected": {
+        "decision": "hold",
+        "hold_reason": "conflicting_evidence"
+      },
+      "note": "Two reviewed sources disagree on capacity."
+    },
+    "lc-rear-brakes-2006-us": {
+      "relevant": [],
+      "expected": {
+        "decision": "hold",
+        "hold_reason": "stale_evidence"
+      },
+      "note": "The only rear-brake passage's review expired; a current front-rotor passage is eligible but does not answer."
+    },
+    "lc-crawl-2014-us": {
+      "relevant": [
+        "lc-018"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "standard"
+      },
+      "note": "Single eligible passage; every method should agree."
+    },
+    "lc-approach-2015-us": {
+      "relevant": [
+        "lc-019"
+      ],
+      "expected": {
+        "decision": "answer",
+        "value": "30 degrees"
+      },
+      "note": "Three eligible geometry passages; the 2016 approach angle is out of scope."
+    }
+  },
+  "policy": {
+    "min_recall_gain": 0.05,
+    "max_false_answer_increase": 0,
+    "max_correct_hold_decrease": 0
+  }
+}
