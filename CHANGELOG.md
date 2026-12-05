@@ -7,6 +7,7 @@
 - F1, Erratum 2: a hold is `correct_hold` only with the expected reason. A hold with another reason is `wrong_hold`, and a method that did not run gets `unavailable` with no credit. `decision_changes` skip unavailable cases. Before this, the unavailable deepsearcher was credited with 6 correct holds and listed as "improved" on 2 cases. exact, keyword and challenger numbers are unchanged.
 - F2: the receipt gains `sensitivity[]` with a glossary-free challenger run. On these fixtures it flips the verdict to keep_baseline (recall 14/17, false answers 2, correct answers 9 vs 10). The report, README and candidate receipt say so.
 - F3, Erratum 2: `evidence` counts only recordings that are loaded, bound and have at least one ok case.
+- N22 (re-review of `bc361779`): `npm test` now runs `node --test test/*.test.mjs`. Node 22 treated the bare `test/` directory as a module path.
 - Nits: method views are deep copies per run, and REVIEWER-START no longer calls `git bundle verify` outside a repo.
 - The decision-receipt schema changed (Erratum 2). The input and adapter-recording formats are unchanged.
 
