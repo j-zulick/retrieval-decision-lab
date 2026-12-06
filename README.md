@@ -92,7 +92,7 @@ All evidence is synthetic. These are the conclusions a product lead needs. **Kee
 
 ## Reference
 
-Vehicle RAG (`j-zulick/vehicle-rag-chatbot`, local tree `toyots-land-cruiser-rag-chatbot`) was read only as a design reference: its scoped exclusion reasons and keyword ranking. No code or passage text was copied, and its tree was not modified. Its existing exact and keyword baselines already passed their labelled replay. These cases are new: several eligible passages compete, and a plausible near match falls outside scope.
+Vehicle RAG (`j-zulick/vehicle-rag-chatbot`) was read only as a design reference: its scoped exclusion reasons and keyword ranking. No code or passage text was copied, and its tree was not modified. Its existing exact and keyword baselines already passed their labelled replay. These cases are new: several eligible passages compete, and a plausible near match falls outside scope.
 
 ## Status
 
