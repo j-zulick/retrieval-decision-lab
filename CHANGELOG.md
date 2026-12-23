@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased (after accepted candidate `1c657de`, private, not reviewed)
+## 0.1.0 — 2026-12-10
+
+### Changes before release
 
 - Test isolation: the two CLI tests that run the default `evaluate` now pin the recording set to an absent file. Before this, a real recording placed in `recordings/` made `npm test` fail (29/30), because the default run then reported `Evidence: MIXED`. Lab code, formats, fixtures and the default receipt are unchanged.
 - README wording (independent review of `1b540a0`, doc-only FIX): states exactly what the held-out author read, and that the in-sample DeepSearcher result held across 6 runs while the held-out result is one run.
 - README: adds the blind held-out results (`heldout/`, frozen at `5823283`) and the live DeepSearcher results. Keep the keyword baseline: neither candidate's in-sample lead transferred.
-
-## 0.1.0 — 2026-12-04 (private local candidate)
 
 ### Review fixes (independent review of `4c400dd`, verdict FIX)
 

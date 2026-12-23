@@ -96,7 +96,7 @@ Vehicle RAG (`j-zulick/vehicle-rag-chatbot`) was read only as a design reference
 
 ## Status
 
-Private local candidate v0.1.0 under the December 4 private-only hold. There is no remote, push, release or deployment.
+[v0.1.0](https://github.com/j-zulick/retrieval-decision-lab/releases/tag/v0.1.0) is the current release. It runs locally and has no hosted version.
 
 ## License
 
